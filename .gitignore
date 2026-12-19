@@ -1,0 +1,22 @@
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# He dieu hanh
+.DS_Store
+Thumbs.db
+
+# Bi mat, khong duoc commit
+*.env
+application-local.properties
+
+# File tam
+*.tmp
+*.log

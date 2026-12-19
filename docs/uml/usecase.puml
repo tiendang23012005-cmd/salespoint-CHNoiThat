@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+actor "Quản lý" as QL
+actor "Nhân viên bán hàng" as NV
+rectangle "Hệ thống quản lý cửa hàng nội thất" {
+  usecase "Đăng nhập / Đăng xuất" as UC01
+  usecase "Tìm kiếm sản phẩm" as UC02
+  usecase "Quản lý sản phẩm" as UC03
+  usecase "Xem tồn kho" as UC04
+  usecase "Nhập thêm hàng" as UC05
+  usecase "Lập giỏ hàng" as UC06
+  usecase "Xác nhận bán hàng" as UC07
+  usecase "Tra cứu lịch sử đơn hàng" as UC08
+}
+QL --> UC01
+NV --> UC01
+QL --> UC03
+QL --> UC04
+QL --> UC05
+QL --> UC08
+NV --> UC02
+NV --> UC06
+NV --> UC07
+NV --> UC08
+@enduml

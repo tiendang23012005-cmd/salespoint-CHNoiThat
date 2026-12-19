@@ -1,0 +1,17 @@
+@startuml
+' NHÁP: Tiến hoàn thiện theo docs/class-glossary.md
+class Product
+class InventoryItem
+class Cart
+class CartLine
+class Order
+class OrderLine
+class UserAccount
+class StockReceipt
+Cart "1" *-- "0..*" CartLine
+Order "1" *-- "1..*" OrderLine
+CartLine --> Product
+OrderLine --> Product
+InventoryItem --> Product
+StockReceipt --> Product
+@enduml
