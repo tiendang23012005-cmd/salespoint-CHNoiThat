@@ -1,25 +1,55 @@
-@startuml
+@startuml usecase
+' Use Case Diagram tong quat. Nhom 3, De tai 22 (cua hang noi that nho).
+' Quy uoc: Dang nhap (UC-01) la dieu kien truoc cua moi use case khac, khong ve include de so do gon.
 left to right direction
-actor "Quản lý" as QL
-actor "Nhân viên bán hàng" as NV
-rectangle "Hệ thống quản lý cửa hàng nội thất" {
-  usecase "Đăng nhập / Đăng xuất" as UC01
-  usecase "Tìm kiếm sản phẩm" as UC02
-  usecase "Quản lý sản phẩm" as UC03
-  usecase "Xem tồn kho" as UC04
-  usecase "Nhập thêm hàng" as UC05
-  usecase "Lập giỏ hàng" as UC06
-  usecase "Xác nhận bán hàng" as UC07
-  usecase "Tra cứu lịch sử đơn hàng" as UC08
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #1F4E79
 }
+
+actor "Quản lý cửa hàng" as QL
+actor "Nhân viên bán hàng" as NV
+
+rectangle "Hệ thống quản lý cửa hàng đồ nội thất" {
+  usecase "UC-01\nĐăng nhập, đăng xuất" as UC01
+  usecase "UC-02\nQuản lý sản phẩm" as UC02
+  usecase "UC-03\nNhập hàng" as UC03
+  usecase "UC-04\nBán hàng" as UC04
+  usecase "UC-05\nTra cứu đơn hàng" as UC05
+  usecase "UC-06\nXem và tìm kiếm sản phẩm" as UC06
+  usecase "UC-07\nXem tồn kho" as UC07
+  usecase "UC-08\nLập và cập nhật giỏ hàng" as UC08
+  usecase "UC-09\nLọc sản phẩm theo kích thước (EX-04)" as UC09
+  usecase "UC-10\nLọc đơn hàng theo thời gian (EX-01)" as UC10
+}
+
 QL --> UC01
-NV --> UC01
+QL --> UC02
 QL --> UC03
-QL --> UC04
 QL --> UC05
-QL --> UC08
-NV --> UC02
+QL --> UC06
+QL --> UC07
+
+NV --> UC01
+NV --> UC04
+NV --> UC05
 NV --> UC06
 NV --> UC07
-NV --> UC08
+
+UC04 ..> UC08 : <<include>>
+UC04 ..> UC06 : <<include>>
+UC09 ..> UC06 : <<extend>>
+UC10 ..> UC05 : <<extend>>
+
+note right of UC05
+  Quản lý xem tất cả đơn.
+  Nhân viên chỉ xem đơn do mình lập (GĐ-12).
+end note
+note right of UC04
+  Gồm: xác nhận thanh toán mô phỏng,
+  kiểm tra tồn kho, lưu đơn, cập nhật tồn kho
+  (FR-09 đến FR-11).
+end note
 @enduml
