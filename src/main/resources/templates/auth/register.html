@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản | Cửa hàng Nội thất Nhóm 3</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <span class="brand-tag">Đăng ký nhân viên</span>
+            <h1>Tạo tài khoản mới</h1>
+            <p>Tài khoản mới mặc định có vai trò <strong>Nhân viên bán hàng (EMPLOYEE)</strong></p>
+        </div>
+
+        <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+        <form th:action="@{/register}" th:object="${registrationForm}" method="post">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" type="text" th:field="*{username}" class="form-control" placeholder="Ví dụ: nvbanhang01" required>
+                <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+            <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" type="text" th:field="*{fullName}" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" required>
+                <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" class="form-control" placeholder="an.nv@example.com" required>
+                <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" th:field="*{password}" class="form-control" placeholder="Tối thiểu 6 ký tự" required>
+                <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Xác nhận mật khẩu</label>
+                <input id="confirmPassword" type="password" th:field="*{confirmPassword}" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                <div class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Đăng ký tài khoản</button>
+        </form>
+
+        <div class="auth-footer">
+            Đã có tài khoản? <a th:href="@{/login}">Quay lại đăng nhập</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

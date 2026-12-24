@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Thông tin tài khoản', 'profile', ~{::main})}">
+<body>
+<main>
+    <div class="panel">
+        <h3 style="margin-bottom: 6px;">Hồ sơ người dùng</h3>
+        <p style="font-size: 14px; color: #5d6975;">Lưu bền vững bằng Salespoint <code>UserAccount</code> trên H2 dạng tệp.</p>
+
+        <table class="info-table">
+            <tr><th>Tên đăng nhập</th><td th:text="${account.username}">username</td></tr>
+            <tr><th>Họ và tên</th><td th:text="${account.displayName}">Họ tên</td></tr>
+            <tr><th>Email</th><td th:text="${account.email != null ? account.email : 'Chưa cập nhật'}">email</td></tr>
+            <tr><th>Vai trò</th><td><span class="role-pill" th:text="${account.roleLabel}">Vai trò</span></td></tr>
+            <tr>
+                <th>Trạng thái tài khoản</th>
+                <td>
+                    <span th:if="${account.enabled}" class="status-badge status-ready">Đang hoạt động</span>
+                    <span th:unless="${account.enabled}" class="status-badge status-dev">Đã khóa</span>
+                </td>
+            </tr>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <a class="btn btn-outline btn-sm" th:href="@{/dashboard}">Quay lại bảng điều khiển</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

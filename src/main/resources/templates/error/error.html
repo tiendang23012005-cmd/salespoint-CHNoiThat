@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Có lỗi xảy ra | Cửa hàng Nội thất Nhóm 3</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-card" style="text-align: center;">
+        <h1 style="font-size: 22px; margin-bottom: 8px;">Lỗi <span th:text="${status != null ? status : ''}">hệ thống</span></h1>
+        <p style="font-size: 14px; color: #5d6975; margin-bottom: 18px;"
+           th:text="${error != null ? error : 'Không thể xử lý yêu cầu lúc này.'}">Không thể xử lý yêu cầu lúc này.</p>
+        <a class="btn btn-primary" th:href="@{/dashboard}">Quay về bảng điều khiển</a>
+    </div>
+</div>
+</body>
+</html>

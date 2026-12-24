@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>403 – Không có quyền truy cập</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-wrapper">
+    <div class="auth-card" style="text-align: center;">
+        <div class="status-badge" style="margin-bottom: 12px; background: #fbeaea; color: #9b1c1c;">HTTP 403 – Từ chối truy cập</div>
+        <h1 style="font-size: 22px; margin-bottom: 8px;">Bạn không có quyền truy cập trang này</h1>
+        <p style="font-size: 14px; color: #5d6975; margin-bottom: 14px;">
+            Yêu cầu bị chặn ở phía máy chủ theo quy tắc phân quyền <strong>BR-09</strong>.
+        </p>
+        <div class="alert alert-error" style="text-align: left; font-size: 13px;">
+            Địa chỉ yêu cầu: <code th:text="${requestedUri}">/</code>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 16px;">
+            <a class="btn btn-primary" th:href="@{/dashboard}">Về bảng điều khiển</a>
+            <a class="btn btn-outline" th:href="@{/login}">Trang đăng nhập</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
