@@ -1,0 +1,57 @@
+@startuml architecture
+' So do kien truc phan tang - salespoint-CHNoiThat (Nhom 3, De tai 22)
+title Sơ đồ kiến trúc hệ thống – salespoint-CHNoiThat
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam componentStyle rectangle
+
+actor "Quản lý cửa hàng / Nhân viên bán hàng\n(Trình duyệt web)" as Client
+
+node "Spring Boot 3.5.6 Application (Java 21 – Port 8080)" {
+
+  package "Tầng Giao diện & Bảo mật (Presentation / Security)" {
+    component "Spring Security Filter Chain\n(SecurityConfig + RoleBasedAuthSuccessHandler\n+ @PreAuthorize – BR-09)" as Sec
+    component "Thymeleaf Templates + CSS offline\n(UI tiếng Việt – layout.html)" as View
+    component "Controllers (web.*)\nLượt 0: Home, Login, Dashboard, Placeholder\nLượt 1–5: Product, Stock, Cart, Checkout, Order" as Ctrl
+  }
+
+  package "Tầng Nghiệp vụ (Service Layer – NFR-05)" {
+    component "AccountService\n(accounts – Lượt 0)" as AccSvc
+    component "ProductService + ProductFilterStrategy\n[Strategy – EX-04, Lượt 4b]" as ProdSvc
+    component "StockService\n(inventory – Lượt 2)" as StockSvc
+    component "CartService\n(sales – Lượt 3)" as CartSvc
+    component "SalesService [Facade]\n@Transactional (Lượt 0 khung, Lượt 4 cài)" as SalesSvc
+    component "OrderQueryService\n(sales – Lượt 5, EX-01)" as OrderSvc
+    component "ApplicationEventPublisher ->\nOrderCompletedListener [Observer – Lượt 4]" as EventBus
+  }
+
+  package "Tầng Nền tảng & Truy cập dữ liệu (Framework / Persistence)" {
+    component "Salespoint Framework 10.1.0\n(de.tudresden.inf.st)\nUser Accounts | Catalog | Inventory | Orders" as SP
+    component "Spring Data JPA / Hibernate\n(open-in-view=false, ddl-auto=update)\nStockReceiptRepository" as JPA
+  }
+}
+
+database "H2 Database (File)\n./data/furniture-db.mv.db\n(Lưu bền vững – NFR-08)" as DB
+
+Client --> Sec : HTTP / Form Login / CSRF
+Sec --> Ctrl : Chuyển tiếp khi đủ quyền
+Ctrl --> View : Render HTML (UTF-8)
+
+Ctrl --> AccSvc
+Ctrl --> ProdSvc
+Ctrl --> StockSvc
+Ctrl --> CartSvc
+Ctrl --> SalesSvc
+Ctrl --> OrderSvc
+
+SalesSvc ..> EventBus : OrderCompletedEvent
+ProdSvc --> SP
+AccSvc --> SP
+StockSvc --> SP
+StockSvc --> JPA
+SalesSvc --> SP
+OrderSvc --> SP
+
+SP --> JPA
+JPA --> DB : JDBC (AUTO_SERVER=TRUE)
+@enduml

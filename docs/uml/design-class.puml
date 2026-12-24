@@ -1,0 +1,242 @@
+@startuml design-class
+' Design Class Diagram - salespoint-CHNoiThat (Luot 0..5, khop code thuc te + Ke hoach v2 muc 3.4)
+title Design Class Diagram – salespoint-CHNoiThat (Lượt 0–5 & Mẫu thiết kế)
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+
+package "Salespoint Framework 10.1.0 (de.tudresden.inf.st)" #F4F6F8 {
+  class UserAccount
+  class Role
+  interface UserAccountManagement
+  class Product
+  interface Catalog
+  interface UniqueInventory
+  class UniqueInventoryItem
+  class Cart
+  class CartItem
+  class Order
+  class OrderLine
+  interface OrderManagement
+  enum OrderStatus {
+    OPEN
+    PAID
+    COMPLETED
+    CANCELLED
+  }
+}
+
+package "vn.edu.qnu.furniture.accounts (Lượt 0 – Tiến)" {
+  class Roles {
+    + {static} MANAGER_NAME : String = "MANAGER"
+    + {static} EMPLOYEE_NAME : String = "EMPLOYEE"
+    + {static} MANAGER : Role
+    + {static} EMPLOYEE : Role
+  }
+  class RegistrationForm {
+    - username : String
+    - fullName : String
+    - email : String
+    - password : String
+    - confirmPassword : String
+  }
+  class AccountService {
+    + (record) AccountSummary
+    + registerEmployee(form: RegistrationForm) : UserAccount
+    + findByUsername(username: String) : Optional<UserAccount>
+    + getSummaryByUsername(username: String) : Optional<AccountSummary>
+    + getDisplayNameByUsername(username: String) : String
+    + countAllAccounts() : long
+  }
+  class SecurityConfig <<Configuration>>
+  class RoleBasedAuthSuccessHandler
+}
+
+package "vn.edu.qnu.furniture.config (Lượt 0 – Tiến, Lượt 1 – Mạnh)" {
+  class DataInitializer {
+    + initialize() : void
+  }
+}
+
+package "vn.edu.qnu.furniture.catalog (Lượt 1 – Mạnh, Lượt 4b – Phao)" {
+  enum FurnitureCategory {
+    CHAIR
+    TABLE
+    SHELF
+    LAMP
+  }
+  enum BusinessStatus {
+    ACTIVE
+    DISCONTINUED
+  }
+  enum AssemblyType {
+    PRE_ASSEMBLED
+    SELF_ASSEMBLY
+  }
+  class FurnitureProduct {
+    - furnitureCategory : FurnitureCategory
+    - material : String
+    - lengthCm : int
+    - widthCm : int
+    - heightCm : int
+    - color : String
+    - businessStatus : BusinessStatus
+    - assembly : AssemblyType
+  }
+  class ProductService {
+    + findAllForRole(isManager: boolean) : List<FurnitureProduct>
+    + searchByNameOrCode(keyword: String, isManager: boolean) : List<FurnitureProduct>
+    + saveProduct(product: FurnitureProduct) : FurnitureProduct
+    + changeStatus(id, status: BusinessStatus) : void
+  }
+  interface ProductFilterStrategy <<Strategy>> {
+    + matches(product: FurnitureProduct) : boolean
+  }
+  class LengthFilterStrategy {
+    - minCm : Integer
+    - maxCm : Integer
+    + matches(product: FurnitureProduct) : boolean
+  }
+  class WidthFilterStrategy {
+    - minCm : Integer
+    - maxCm : Integer
+    + matches(product: FurnitureProduct) : boolean
+  }
+  class HeightFilterStrategy {
+    - minCm : Integer
+    - maxCm : Integer
+    + matches(product: FurnitureProduct) : boolean
+  }
+}
+
+package "vn.edu.qnu.furniture.inventory (Lượt 2 – Phao)" {
+  class StockReceipt {
+    - id : Long
+    - product : FurnitureProduct
+    - quantity : int
+    - receivedAt : LocalDateTime
+    - receivedBy : UserAccount
+  }
+  interface StockReceiptRepository <<Repository>>
+  class StockService {
+    + getStockQuantity(product: FurnitureProduct) : int
+    + importStock(productId, quantity: int, receiver: UserAccount) : StockReceipt
+    + getImportHistory() : List<StockReceipt>
+  }
+}
+
+package "vn.edu.qnu.furniture.sales (Lượt 0 – Tiến, Lượt 3/5 – Mạnh, Lượt 4 – Phao)" {
+  class CartService {
+    + addItem(cart: Cart, product: FurnitureProduct, quantity: int) : void
+    + updateQuantity(cart: Cart, itemId: String, quantity: int) : void
+    + removeItem(cart: Cart, itemId: String) : void
+    + clear(cart: Cart) : void
+    + calculateTotal(cart: Cart) : MonetaryAmount
+  }
+  class SalesService <<Facade>> {
+    + checkout(cart: Cart, seller: UserAccount) : Order
+  }
+  class OrderCompletedEvent <<Event>> {
+    - orderId
+    - sellerUsername : String
+    - totalAmount
+    - completedAt : LocalDateTime
+  }
+  class OrderCompletedListener <<Listener>> {
+    + onOrderCompleted(event: OrderCompletedEvent) : void
+  }
+  class OrderQueryService {
+    + findOrders(viewer: UserAccount, fromDate, toDate) : List<Order>
+    + findOrderDetail(orderId, viewer: UserAccount) : Order
+  }
+}
+
+package "vn.edu.qnu.furniture.web" {
+  class HomeController
+  class LoginController
+  class DashboardController
+  class GlobalUserModelAdvice
+  class FeaturePlaceholderController
+  class ProductController <<Controller>>
+  class StockController <<Controller>>
+  class CartController <<Controller>>
+  class CheckoutController <<Controller>>
+  class OrderController <<Controller>>
+}
+
+' Ke thua va cai dat
+FurnitureProduct --|> Product
+LengthFilterStrategy ..|> ProductFilterStrategy
+WidthFilterStrategy ..|> ProductFilterStrategy
+HeightFilterStrategy ..|> ProductFilterStrategy
+
+' Domain relationships
+FurnitureProduct --> FurnitureCategory
+FurnitureProduct --> BusinessStatus
+FurnitureProduct --> AssemblyType
+UniqueInventoryItem --> FurnitureProduct
+StockReceipt --> FurnitureProduct
+StockReceipt --> UserAccount
+Cart *-- CartItem
+CartItem --> FurnitureProduct
+Order *-- OrderLine
+Order --> UserAccount
+Order --> OrderStatus
+UserAccount --> Role
+
+' Service dependencies
+AccountService --> UserAccountManagement
+AccountService ..> Roles
+AccountService ..> RegistrationForm
+SecurityConfig --> RoleBasedAuthSuccessHandler
+DataInitializer --> UserAccountManagement
+DataInitializer ..> ProductService : Lượt 1
+DataInitializer ..> StockService : Lượt 1
+
+ProductService --> Catalog
+ProductService --> UniqueInventory : tạo tồn 0 khi thêm SP
+ProductService ..> ProductFilterStrategy : lọc EX-04 (Lượt 4b)
+
+StockService --> UniqueInventory
+StockService --> StockReceiptRepository
+StockReceiptRepository ..> StockReceipt
+
+CartService --> Cart
+CartService ..> FurnitureProduct
+SalesService --> OrderManagement
+SalesService --> UniqueInventory
+SalesService ..> OrderCompletedEvent : phát sự kiện (Lượt 4)
+OrderCompletedListener ..> OrderCompletedEvent : @EventListener
+OrderQueryService --> OrderManagement
+
+' Web dependencies
+LoginController --> AccountService
+DashboardController --> AccountService
+GlobalUserModelAdvice --> AccountService
+ProductController --> ProductService
+StockController --> StockService
+CartController --> CartService
+CheckoutController --> SalesService
+CheckoutController --> CartService
+OrderController --> OrderQueryService
+
+note bottom of SalesService
+  Lượt 0 (Tiến): đã tạo chữ ký checkout(Cart, UserAccount).
+  Lượt 4 (Phao): cài đặt thân hàm (BR-03..BR-08, BR-10).
+  Không tự viết proxy riêng: dùng @Transactional và
+  @PreAuthorize (Proxy có sẵn của Spring AOP).
+end note
+
+note right of ProductFilterStrategy
+  Lượt 4b (Phao) – EX-04.
+  Chỉ thêm lớp mới, không sửa
+  logic tìm kiếm có sẵn.
+end note
+
+note right of OrderCompletedEvent
+  Lượt 4 (Phao) – mẫu Observer
+  (Spring ApplicationEventPublisher
+  + @EventListener).
+end note
+@enduml

@@ -1,0 +1,57 @@
+@startuml seq-stock-import
+' Sequence Diagram muc phan tich - Luong nhap them hang (FR-05, FR-06, BR-09, BR-13)
+title Sequence Diagram mức phân tích – Luồng nhập thêm hàng (FR-05, FR-06)
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam sequenceMessageAlign center
+
+actor "Quản lý cửa hàng\n(MANAGER)" as Manager
+boundary "Giao diện Tồn kho / Nhập hàng\n(/inventory, /inventory/import)" as UI
+control "StockService" as StockSvc
+entity "FurnitureProduct" as Product
+entity "InventoryItem\n(UniqueInventoryItem)" as Inv
+entity "StockReceipt" as Receipt
+
+Manager -> UI : Mở trang Nhập thêm hàng
+activate UI
+UI -> StockSvc : Lấy danh sách sản phẩm và số tồn hiện tại (FR-05)
+activate StockSvc
+StockSvc -> Product : Truy vấn sản phẩm
+StockSvc -> Inv : Truy vấn tồn kho hiện có
+StockSvc --> UI : Danh sách sản phẩm + tồn kho
+deactivate StockSvc
+UI --> Manager : Hiển thị biểu mẫu nhập hàng và lịch sử nhập
+deactivate UI
+
+Manager -> UI : Chọn sản phẩm, nhập số lượng nguyên dương, nhấn "Xác nhận nhập"
+activate UI
+UI -> StockSvc : importStock(productId, quantity, receiver)
+activate StockSvc
+
+note over StockSvc : Spring Security đã kiểm tra quyền MANAGER tại máy chủ (BR-09)
+
+StockSvc -> Product : Kiểm tra sản phẩm tồn tại
+activate Product
+Product --> StockSvc : Kết quả tra cứu
+deactivate Product
+
+alt Sản phẩm không tồn tại hoặc số lượng <= 0 (BR-13)
+    StockSvc --> UI : Báo lỗi tiếng Việt (không cập nhật tồn kho)
+    UI --> Manager : Hiển thị thông báo lỗi
+else Hợp lệ (thực hiện trong 1 @Transactional)
+    StockSvc -> Inv : Cộng số lượng nhập (tạo mới bản ghi nếu chưa có)
+    activate Inv
+    Inv --> StockSvc : Số lượng tồn mới
+    deactivate Inv
+
+    StockSvc -> Receipt : Tạo và lưu StockReceipt (product, quantity, receivedAt, receivedBy)
+    activate Receipt
+    Receipt --> StockSvc : Phiếu nhập đã lưu bền vững (BR-13)
+    deactivate Receipt
+
+    StockSvc --> UI : Trả phiếu nhập và số lượng tồn mới
+    UI --> Manager : Thông báo nhập hàng thành công & cập nhật bảng lịch sử
+end
+deactivate StockSvc
+deactivate UI
+@enduml

@@ -1,6 +1,7 @@
 @startuml usecase
-' Use Case Diagram tong quat. Nhom 3, De tai 22 (cua hang noi that nho).
-' Quy uoc: Dang nhap (UC-01) la dieu kien truoc cua moi use case khac, khong ve include de so do gon.
+' Use Case Diagram tong quat - Nhom 3, De tai 22 (Quan ly cua hang do noi that nho)
+' Cap nhat Luot 0 (24/12/2026): bo sung UC-11 (Dang ky tai khoan EMPLOYEE - FR moi) va UC-12 (Ho so ca nhan)
+' Quy uoc: Dang nhap (UC-01) la dieu kien truoc cua cac use case nghiep vu, khong ve <<include>> de so do gon.
 left to right direction
 skinparam shadowing false
 skinparam defaultFontName "Times New Roman"
@@ -13,16 +14,18 @@ actor "Quản lý cửa hàng" as QL
 actor "Nhân viên bán hàng" as NV
 
 rectangle "Hệ thống quản lý cửa hàng đồ nội thất" {
-  usecase "UC-01\nĐăng nhập, đăng xuất" as UC01
-  usecase "UC-02\nQuản lý sản phẩm" as UC02
-  usecase "UC-03\nNhập hàng" as UC03
-  usecase "UC-04\nBán hàng" as UC04
-  usecase "UC-05\nTra cứu đơn hàng" as UC05
-  usecase "UC-06\nXem và tìm kiếm sản phẩm" as UC06
-  usecase "UC-07\nXem tồn kho" as UC07
-  usecase "UC-08\nLập và cập nhật giỏ hàng" as UC08
-  usecase "UC-09\nLọc sản phẩm theo kích thước (EX-04)" as UC09
-  usecase "UC-10\nLọc đơn hàng theo thời gian (EX-01)" as UC10
+  usecase "UC-01\nĐăng nhập, đăng xuất\n(FR-01, FR-02)" as UC01
+  usecase "UC-02\nQuản lý sản phẩm\n(FR-04)" as UC02
+  usecase "UC-03\nNhập hàng\n(FR-06)" as UC03
+  usecase "UC-04\nBán hàng\n(FR-09..FR-11)" as UC04
+  usecase "UC-05\nTra cứu đơn hàng\n(FR-12)" as UC05
+  usecase "UC-06\nXem và tìm kiếm sản phẩm\n(FR-03)" as UC06
+  usecase "UC-07\nXem tồn kho\n(FR-05)" as UC07
+  usecase "UC-08\nLập và cập nhật giỏ hàng\n(FR-07, FR-08)" as UC08
+  usecase "UC-09\nLọc sản phẩm theo kích thước\n(EX-04)" as UC09
+  usecase "UC-10\nLọc đơn hàng theo thời gian\n(EX-01)" as UC10
+  usecase "UC-11\nĐăng ký tài khoản\n(FR mới)" as UC11
+  usecase "UC-12\nXem thông tin cá nhân\n(/account/profile)" as UC12
 }
 
 QL --> UC01
@@ -31,25 +34,39 @@ QL --> UC03
 QL --> UC05
 QL --> UC06
 QL --> UC07
+QL --> UC12
 
 NV --> UC01
 NV --> UC04
 NV --> UC05
 NV --> UC06
 NV --> UC07
+NV --> UC11
+NV --> UC12
 
 UC04 ..> UC08 : <<include>>
 UC04 ..> UC06 : <<include>>
 UC09 ..> UC06 : <<extend>>
 UC10 ..> UC05 : <<extend>>
 
+note right of UC11
+  GĐ-11 cập nhật: tài khoản MANAGER tạo sẵn
+  trong dữ liệu mẫu. Nhân viên mới tự đăng ký
+  tại /register luôn được gán vai trò EMPLOYEE
+  ở phía máy chủ (BR-09).
+end note
+
 note right of UC05
   Quản lý xem tất cả đơn.
-  Nhân viên chỉ xem đơn do mình lập (GĐ-12).
+  Nhân viên chỉ xem đơn do mình lập
+  (BR-09, GĐ-12).
 end note
+
 note right of UC04
-  Gồm: xác nhận thanh toán mô phỏng,
-  kiểm tra tồn kho, lưu đơn, cập nhật tồn kho
-  (FR-09 đến FR-11).
+  Gồm: xác nhận thanh toán mô phỏng (GĐ-03),
+  kiểm tra tồn kho, lưu đơn và dòng hàng,
+  cập nhật tồn kho trong cùng giao dịch
+  (BR-03..BR-08, BR-10).
+  Khách hàng không trực tiếp dùng hệ thống (GĐ-10).
 end note
 @enduml

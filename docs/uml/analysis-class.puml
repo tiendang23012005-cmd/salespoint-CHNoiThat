@@ -1,6 +1,6 @@
 @startuml analysis-class
-
-' Analysis Class Diagram
+' Analysis Class Diagram - Nhom 3, De tai 22 (Quan ly cua hang do noi that nho)
+' Cap nhat Luot 0 (24/12/2026): bo sung email cho UserAccount, dong bo BR/GD theo Bao cao Chuong 1-2
 skinparam shadowing false
 skinparam defaultFontName "Times New Roman"
 skinparam classAttributeIconSize 0
@@ -15,7 +15,8 @@ package "Tài khoản" {
     username
     firstname
     lastname
-    enabled
+    email : String
+    enabled : boolean
   }
 
   class Role <<Salespoint>> {
@@ -26,7 +27,7 @@ package "Tài khoản" {
 package "Sản phẩm" {
   class Product <<Salespoint>> {
     productIdentifier
-    name
+    name : String
     price : MonetaryAmount
     categories
   }
@@ -67,7 +68,7 @@ package "Tồn kho" {
   }
 
   class StockReceipt <<Tự viết>> {
-    id
+    id : Long
     quantity : int
     receivedAt : LocalDateTime
   }
@@ -80,7 +81,7 @@ package "Bán hàng" {
   }
 
   class CartItem <<Salespoint>> {
-    productName
+    productName : String
     quantity : Quantity
     price : MonetaryAmount
   }
@@ -94,7 +95,7 @@ package "Bán hàng" {
 
   class OrderLine <<Salespoint>> {
     productIdentifier
-    productName
+    productName : String
     quantity : Quantity
     price : MonetaryAmount
   }
@@ -129,15 +130,30 @@ Order "0..*" --> "1" UserAccount : lập bởi
 Order --> "1" OrderStatus
 OrderLine "0..*" ..> "1" FurnitureProduct : tham chiếu\n(giữ tên, đơn giá lúc bán)
 
+note bottom of FurnitureProduct
+  BR-11: kích thước (dài, rộng, cao) và giá bán > 0;
+  chất liệu, màu sắc, hình thức lắp ráp không rỗng.
+  BR-12: mã sản phẩm duy nhất (GĐ-06).
+  GĐ-08: assembly chỉ để hiển thị tư vấn.
+  GĐ-09: ngừng kinh doanh là xóa mềm (DISCONTINUED).
+end note
+
+note bottom of InventoryItem
+  Trong mã nguồn dùng tên lớp Salespoint:
+  UniqueInventoryItem.
+  BR-13: StockReceipt lưu sản phẩm, số lượng > 0,
+  thời điểm nhập và người nhập.
+end note
+
 note bottom of OrderLine
   BR-08: dòng hàng sao chép tên và đơn giá
-  tại thời điểm bán. Thành tiền = đơn giá x số lượng.
+  tại thời điểm bán. Thành tiền = đơn giá × số lượng.
   Tổng tiền của Order tính từ các OrderLine (BR-04).
 end note
 
 note bottom of Cart
   Cart lưu theo phiên làm việc của nhân viên,
-  chưa phải đơn hàng.
+  chưa phải đơn hàng. Chỉ nhân viên bán hàng
+  mới lập đơn (BR-09, GĐ-12).
 end note
-
 @enduml

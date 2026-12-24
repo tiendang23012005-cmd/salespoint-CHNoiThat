@@ -1,0 +1,103 @@
+@startuml seq-sales
+' Sequence Diagram muc phan tich - Luong ban hang du 9 buoc (de bai muc 6, FR-03, FR-07..FR-12)
+title Sequence Diagram mức phân tích – Luồng bán hàng (FR-07..FR-12)
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam sequenceMessageAlign center
+
+actor "Nhân viên bán hàng\n(EMPLOYEE)" as Employee
+boundary "Giao diện Bán hàng\n(/products, /cart, /checkout, /orders)" as UI
+control "ProductService" as ProdSvc
+control "CartService" as CartSvc
+control "SalesService\n<<Facade>>" as SalesSvc
+entity "FurnitureProduct" as Product
+entity "InventoryItem\n(UniqueInventoryItem)" as Inv
+entity "Cart / CartItem" as Cart
+entity "Order / OrderLine" as Order
+control "OrderCompletedListener\n<<Observer>>" as Listener
+control "OrderQueryService" as QuerySvc
+
+== Bước 1–2: Tìm kiếm và chọn sản phẩm (FR-03) ==
+Employee -> UI : Tìm kiếm sản phẩm theo tên hoặc mã
+activate UI
+UI -> ProdSvc : Tìm sản phẩm đang kinh doanh (ACTIVE)
+activate ProdSvc
+ProdSvc -> Product : Truy vấn danh mục
+ProdSvc --> UI : Danh sách sản phẩm phù hợp
+deactivate ProdSvc
+UI --> Employee : Hiển thị sản phẩm kèm giá bán
+deactivate UI
+
+== Bước 3–4: Lập, cập nhật giỏ hàng và tính tiền (FR-07, FR-08) ==
+Employee -> UI : Chọn sản phẩm, nhập số lượng / sửa giỏ
+activate UI
+UI -> CartSvc : Thêm hoặc cập nhật dòng giỏ hàng
+activate CartSvc
+CartSvc -> Product : Kiểm tra tồn tại & trạng thái ACTIVE (BR-02)
+activate Product
+Product --> CartSvc : Thông tin sản phẩm
+deactivate Product
+
+alt Số lượng <= 0 hoặc sản phẩm DISCONTINUED (BR-01, BR-02)
+    CartSvc --> UI : Thông báo lỗi tiếng Việt
+    UI --> Employee : Hiển thị lỗi, không thay đổi giỏ
+else Hợp lệ
+    CartSvc -> Cart : Thêm / cập nhật / xóa CartItem
+    activate Cart
+    Cart --> CartSvc : Thành tiền từng dòng & tổng tiền máy chủ (BR-04)
+    deactivate Cart
+    CartSvc --> UI : Trả giỏ hàng đã cập nhật
+    UI --> Employee : Hiển thị giỏ hàng và tổng tiền (VNĐ)
+end
+deactivate CartSvc
+deactivate UI
+
+== Bước 5–7 & 9: Xác nhận bán hàng (thanh toán mô phỏng – FR-09..FR-11) ==
+Employee -> UI : Nhấn "Xác nhận bán hàng" (BR-09, GĐ-03)
+activate UI
+UI -> SalesSvc : checkout(cart, seller)
+activate SalesSvc
+
+SalesSvc -> Cart : Kiểm tra giỏ không rỗng, giá & số lượng > 0 (BR-03, BR-04)
+SalesSvc -> Product : Kiểm tra tất cả sản phẩm còn ACTIVE (BR-02)
+SalesSvc -> Inv : Kiểm tra số lượng tồn kho từng dòng (BR-05)
+activate Inv
+Inv --> SalesSvc : Số lượng tồn hiện tại
+deactivate Inv
+
+alt Dữ liệu lỗi hoặc tồn kho không đủ (BR-06, BR-07)
+    SalesSvc --> UI : Từ chối giao dịch (rollback, nêu SP & số tồn còn)
+    UI --> Employee : Thông báo lỗi, giữ nguyên giỏ & tồn kho
+else Đủ điều kiện bán (trong 1 @Transactional – BR-07)
+    SalesSvc -> Order : Tạo Order (OPEN), sao chép tên & đơn giá vào OrderLine (BR-08)
+    activate Order
+    SalesSvc -> Order : Chuyển trạng thái OPEN -> PAID (BR-10)
+    SalesSvc -> Inv : Trừ số lượng tồn kho (BR-07)
+    SalesSvc -> Order : Chuyển trạng thái PAID -> COMPLETED (BR-10)
+    Order --> SalesSvc : Đơn hàng đã lưu bền vững
+    deactivate Order
+
+    SalesSvc -> Cart : Xóa sạch giỏ hàng phiên
+    SalesSvc ->> Listener : Phát sự kiện OrderCompletedEvent (Observer)
+    activate Listener
+    Listener -> Listener : Ghi log đơn hoàn tất (có thể mở rộng cảnh báo tồn thấp)
+    deactivate Listener
+
+    SalesSvc --> UI : Trả Order (COMPLETED)
+    UI --> Employee : Hiển thị kết quả bán hàng và mã đơn vừa tạo
+end
+deactivate SalesSvc
+deactivate UI
+
+== Bước 8: Tra cứu lại đơn hàng vừa tạo (FR-12, BR-09, GĐ-12) ==
+Employee -> UI : Mở chi tiết đơn / danh sách đơn của tôi
+activate UI
+UI -> QuerySvc : Lấy đơn do nhân viên hiện hành lập
+activate QuerySvc
+QuerySvc -> Order : Truy vấn theo seller (userAccount)
+Order --> QuerySvc : Đơn hàng và các dòng OrderLine
+QuerySvc --> UI : Trả thông tin đơn (giá, số lượng lúc bán)
+deactivate QuerySvc
+UI --> Employee : Hiển thị lịch sử đơn hàng
+deactivate UI
+@enduml

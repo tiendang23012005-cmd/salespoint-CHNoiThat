@@ -1,0 +1,32 @@
+@startuml order-state
+' State Diagram - Trang thai don hang (BR-10, muc 2.5.2 Bao cao Chuong 1-2, GD-12)
+title Sơ đồ trạng thái đơn hàng – OrderStatus (BR-10)
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+
+state "OPEN\n(Đang lập)" as OPEN
+state "PAID\n(Đã thanh toán)" as PAID
+state "COMPLETED\n(Hoàn tất)" as COMPLETED
+state "CANCELLED\n(Đã hủy)" as CANCELLED
+
+[*] --> OPEN : Nhân viên xác nhận từ giỏ hàng\n(chưa trừ tồn kho)
+
+OPEN --> PAID : Thanh toán mô phỏng thành công\n[dữ liệu & tồn kho hợp lệ: BR-03, BR-05]
+PAID --> COMPLETED : Trừ tồn kho & lưu đầy đủ OrderLine\n[trong cùng giao dịch: BR-07, BR-08]
+OPEN --> CANCELLED : Nhân viên hủy trước khi thanh toán\nhoặc kiểm tra không đạt [BR-06, tồn kho giữ nguyên]
+
+COMPLETED --> [*]
+CANCELLED --> [*]
+
+note right of PAID
+  Theo BR-10 và mục 2.5.2, chỉ có đúng 3 chuyển hợp lệ:
+  1. OPEN -> PAID
+  2. PAID -> COMPLETED
+  3. OPEN -> CANCELLED
+
+  COMPLETED và CANCELLED là trạng thái cuối,
+  không chuyển ngược và không hủy/trả hàng (GĐ-12).
+  Kiểm tra lại tên hằng thật của OrderStatus trong
+  salespoint-framework-10.1.0.jar khi làm Lượt 4.
+end note
+@enduml
