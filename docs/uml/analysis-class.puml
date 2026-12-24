@@ -1,17 +1,143 @@
-@startuml
-' NHÁP: Tiến hoàn thiện theo docs/class-glossary.md
-class Product
-class InventoryItem
-class Cart
-class CartLine
-class Order
-class OrderLine
-class UserAccount
-class StockReceipt
-Cart "1" *-- "0..*" CartLine
-Order "1" *-- "1..*" OrderLine
-CartLine --> Product
-OrderLine --> Product
-InventoryItem --> Product
-StockReceipt --> Product
+@startuml analysis-class
+
+' Analysis Class Diagram
+skinparam shadowing false
+skinparam defaultFontName "Times New Roman"
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam monochrome true
+hide empty methods
+hide circle
+
+package "Tài khoản" {
+  class UserAccount <<Salespoint>> {
+    userAccountIdentifier
+    username
+    firstname
+    lastname
+    enabled
+  }
+
+  class Role <<Salespoint>> {
+    name : MANAGER | EMPLOYEE
+  }
+}
+
+package "Sản phẩm" {
+  class Product <<Salespoint>> {
+    productIdentifier
+    name
+    price : MonetaryAmount
+    categories
+  }
+
+  class FurnitureProduct <<Tự viết>> {
+    furnitureCategory : FurnitureCategory
+    material : String
+    lengthCm : int
+    widthCm : int
+    heightCm : int
+    color : String
+    businessStatus : BusinessStatus
+    assembly : AssemblyType
+  }
+
+  enum FurnitureCategory {
+    CHAIR
+    TABLE
+    SHELF
+    LAMP
+  }
+
+  enum BusinessStatus {
+    ACTIVE
+    DISCONTINUED
+  }
+
+  enum AssemblyType {
+    PRE_ASSEMBLED
+    SELF_ASSEMBLY
+  }
+}
+
+package "Tồn kho" {
+  class InventoryItem <<Salespoint>> {
+    product
+    quantity : Quantity
+  }
+
+  class StockReceipt <<Tự viết>> {
+    id
+    quantity : int
+    receivedAt : LocalDateTime
+  }
+}
+
+package "Bán hàng" {
+  class Cart <<Salespoint>> {
+    items
+    price : MonetaryAmount
+  }
+
+  class CartItem <<Salespoint>> {
+    productName
+    quantity : Quantity
+    price : MonetaryAmount
+  }
+
+  class Order <<Salespoint>> {
+    orderIdentifier
+    dateCreated : LocalDateTime
+    orderStatus : OrderStatus
+    total : MonetaryAmount
+  }
+
+  class OrderLine <<Salespoint>> {
+    productIdentifier
+    productName
+    quantity : Quantity
+    price : MonetaryAmount
+  }
+
+  enum OrderStatus <<Salespoint>> {
+    OPEN
+    PAID
+    COMPLETED
+    CANCELLED
+  }
+}
+
+Product <|-- FurnitureProduct
+
+FurnitureProduct --> "1" FurnitureCategory
+FurnitureProduct --> "1" BusinessStatus
+FurnitureProduct --> "1" AssemblyType
+
+UserAccount "1" --> "1..*" Role : có vai trò
+
+InventoryItem "0..1" --> "1" FurnitureProduct : theo dõi tồn kho của
+
+StockReceipt "0..*" --> "1" FurnitureProduct : ghi nhận hàng nhập
+StockReceipt "0..*" --> "1" UserAccount : nhập bởi
+
+Cart "1" *-- "0..*" CartItem : gồm
+CartItem "0..*" --> "1" FurnitureProduct : chọn
+Cart ..> Order : được chuyển thành
+
+Order "1" *-- "1..*" OrderLine : gồm
+Order "0..*" --> "1" UserAccount : lập bởi
+Order --> "1" OrderStatus
+OrderLine "0..*" ..> "1" FurnitureProduct : tham chiếu\n(giữ tên, đơn giá lúc bán)
+
+note bottom of OrderLine
+  BR-08: dòng hàng sao chép tên và đơn giá
+  tại thời điểm bán. Thành tiền = đơn giá x số lượng.
+  Tổng tiền của Order tính từ các OrderLine (BR-04).
+end note
+
+note bottom of Cart
+  Cart lưu theo phiên làm việc của nhân viên,
+  chưa phải đơn hàng.
+end note
+
 @enduml

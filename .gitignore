@@ -1,22 +1,26 @@
-# Maven
 target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
 
-# IDE
-.idea/
-*.iml
-.vscode/
+### H2 local database files ###
+data/*.mv.db
+data/*.trace.db
+data/*.lock.db
+
+### Eclipse / STS ###
 .classpath
 .project
 .settings/
+bin/
+.metadata/
 
-# He dieu hanh
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### OS ###
 .DS_Store
 Thumbs.db
-
-# Bi mat, khong duoc commit
-*.env
-application-local.properties
-
-# File tam
-*.tmp
-*.log
