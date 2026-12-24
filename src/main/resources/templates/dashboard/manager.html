@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Bảng điều khiển Quản lý', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <div class="welcome-banner">
+        <h3>Xin chào, <span th:text="${currentDisplayName}">Quản lý</span>!</h3>
+        <p>Bạn đang đăng nhập với quyền <strong>Quản lý cửa hàng (MANAGER)</strong>. Các chức năng chưa triển khai ở Lượt 0 hiển thị “Đang phát triển”.</p>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-card">
+            <div class="stat-label">Tổng số tài khoản trong CSDL H2</div>
+            <div class="stat-value" th:text="${totalAccounts}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Phiên bản</div>
+            <div class="stat-value">Lượt 0 (v0.1)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Phân quyền máy chủ</div>
+            <div class="stat-value" style="font-size: 18px; color: #1d643b;">Đang bật (MANAGER)</div>
+        </div>
+    </div>
+
+    <div class="card-grid">
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Xem &amp; tìm kiếm sản phẩm</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Tra cứu ghế, bàn, kệ, đèn trang trí theo tên hoặc mã sản phẩm (Lượt 1 – Mạnh, FR-03).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/products}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Quản lý sản phẩm</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Thêm, sửa, ngừng kinh doanh sản phẩm (Lượt 1 – Mạnh, FR-04).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/products/manage}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Xem tồn kho &amp; Nhập hàng</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Ghi nhận StockReceipt và cập nhật UniqueInventoryItem (Lượt 2 – Phao, FR-06).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/inventory/import}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Tất cả đơn hàng</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Tra cứu toàn bộ lịch sử đơn hàng (Lượt 5 – Mạnh, FR-12).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/orders/all}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Tài khoản cá nhân</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Xem thông tin tài khoản hiện hành và vai trò đã cấp ở máy chủ.</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/account/profile}">Xem hồ sơ</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>H2 Database Console</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Chỉ Quản lý truy cập <code>/h2-console</code> để kiểm tra <code>./data/furniture-db</code>.</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/h2-console}" target="_blank">Mở H2 Console</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

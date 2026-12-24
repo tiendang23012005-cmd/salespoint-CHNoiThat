@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${featureName}, ${activeMenu}, ~{::main})}">
+<body>
+<main>
+    <div class="panel" style="max-width: 680px;">
+        <span class="status-badge status-dev" style="margin-bottom: 12px;">Đang phát triển</span>
+        <h3 style="margin-bottom: 8px;" th:text="${featureName}">Tên chức năng</h3>
+        <p style="color: #5d6975; margin-bottom: 18px;" th:text="${featureDescription}">Mô tả chức năng.</p>
+
+        <table class="info-table">
+            <tr><th>Mã yêu cầu / UC</th><td th:text="${requirementCode}">FR</td></tr>
+            <tr><th>Kế hoạch triển khai</th><td th:text="${ownerPhase}">Lượt</td></tr>
+            <tr><th>Trạng thái hiện tại</th><td>Đang phát triển (chỉ kiểm tra điều hướng và phân quyền URL ở Lượt 0)</td></tr>
+        </table>
+
+        <div style="margin-top: 20px;">
+            <a class="btn btn-primary btn-sm" th:href="@{/dashboard}">Quay lại bảng điều khiển</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

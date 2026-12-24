@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="page(pageTitle, activeMenu, content)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle} + ' | Cửa hàng Nội thất Nhóm 3'">Cửa hàng Nội thất Nhóm 3</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Nội thất QNU</h2>
+            <span>Nhóm 3 • Đề tài 22 (Lượt 0)</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">Tổng quan</div>
+            <a class="nav-link" th:classappend="${activeMenu == 'dashboard'} ? ' active' : ''" th:href="@{/dashboard}">
+                <span>Bảng điều khiển</span>
+            </a>
+
+            <div sec:authorize="hasRole('MANAGER')">
+                <div class="nav-section">Quản lý cửa hàng</div>
+                <a class="nav-link" th:classappend="${activeMenu == 'products'} ? ' active' : ''" th:href="@{/products}">
+                    <span>Xem sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'products-manage'} ? ' active' : ''" th:href="@{/products/manage}">
+                    <span>Quản lý sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'inventory'} ? ' active' : ''" th:href="@{/inventory}">
+                    <span>Xem tồn kho</span><span class="nav-badge">Lượt 2</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'inventory-import'} ? ' active' : ''" th:href="@{/inventory/import}">
+                    <span>Nhập thêm hàng</span><span class="nav-badge">Lượt 2</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'orders-all'} ? ' active' : ''" th:href="@{/orders/all}">
+                    <span>Tất cả đơn hàng</span><span class="nav-badge">Lượt 5</span>
+                </a>
+            </div>
+
+            <div sec:authorize="hasRole('EMPLOYEE')">
+                <div class="nav-section">Bán hàng &amp; Nghiệp vụ</div>
+                <a class="nav-link" th:classappend="${activeMenu == 'products'} ? ' active' : ''" th:href="@{/products}">
+                    <span>Tìm sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'inventory'} ? ' active' : ''" th:href="@{/inventory}">
+                    <span>Xem tồn kho</span><span class="nav-badge">Lượt 2</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'cart'} ? ' active' : ''" th:href="@{/cart}">
+                    <span>Giỏ hàng</span><span class="nav-badge">Lượt 3</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'checkout'} ? ' active' : ''" th:href="@{/checkout}">
+                    <span>Xác nhận bán hàng</span><span class="nav-badge">Lượt 4</span>
+                </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'orders'} ? ' active' : ''" th:href="@{/orders}">
+                    <span>Đơn hàng của tôi</span><span class="nav-badge">Lượt 5</span>
+                </a>
+            </div>
+
+            <div class="nav-section">Tài khoản</div>
+            <a class="nav-link" th:classappend="${activeMenu == 'profile'} ? ' active' : ''" th:href="@{/account/profile}">
+                <span>Thông tin cá nhân</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div th:text="${currentDisplayName}">Người dùng</div>
+            <div style="font-size: 12px; color: #a9b4bc; margin-top: 2px;" th:text="${currentRoleLabel}">Vai trò</div>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-title" th:text="${pageTitle}">Tiêu đề trang</div>
+            <div class="topbar-user">
+                <span class="role-pill" th:text="${currentRoleLabel}">Vai trò</span>
+                <span th:text="${currentDisplayName}">Họ tên</span>
+                <form th:action="@{/logout}" method="post" style="display: inline;">
+                    <button type="submit" class="btn btn-outline btn-sm">Đăng xuất</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="content" th:insert="${content}"></div>
+    </div>
+</div>
+</body>
+</html>

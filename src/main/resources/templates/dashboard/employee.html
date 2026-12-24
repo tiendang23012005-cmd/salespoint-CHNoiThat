@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Bảng điều khiển Nhân viên', 'dashboard', ~{::main})}">
+<body>
+<main>
+    <div class="welcome-banner">
+        <h3>Xin chào, <span th:text="${currentDisplayName}">Nhân viên</span>!</h3>
+        <p>Bạn đang đăng nhập với quyền <strong>Nhân viên bán hàng (EMPLOYEE)</strong>. Các chức năng chưa triển khai ở Lượt 0 hiển thị “Đang phát triển”.</p>
+    </div>
+
+    <div class="card-grid">
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Xem &amp; tìm kiếm sản phẩm</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Tra cứu các sản phẩm đang kinh doanh (Lượt 1 – Mạnh, FR-03).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/products}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Xem tồn kho</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Chỉ xem số lượng tồn kho hiện tại (Lượt 2 – Phao, FR-05).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/inventory}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Giỏ hàng &amp; Tính tiền</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Lập giỏ hàng và tính tổng tiền phía máy chủ (Lượt 3 – Mạnh, FR-07/08).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/cart}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Xác nhận bán hàng</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Thanh toán mô phỏng qua <code>SalesService.checkout(Cart, UserAccount)</code> (Lượt 4 – Phao).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/checkout}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Đơn hàng của tôi</h4><span class="status-badge status-dev">Đang phát triển</span></div>
+            <p>Chỉ xem các đơn do chính bạn lập (Lượt 5 – Mạnh, FR-12 / GĐ-12).</p>
+            <a class="btn btn-outline btn-sm" th:href="@{/orders}">Mở trang</a>
+        </div>
+        <div class="feature-card">
+            <div class="feature-card-header"><h4>Tài khoản cá nhân</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Xem thông tin tài khoản hiện hành và vai trò đã đăng nhập.</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/account/profile}">Xem hồ sơ</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
