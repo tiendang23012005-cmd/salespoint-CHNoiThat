@@ -7,6 +7,7 @@ Nhóm 3 – Đề tài 22: Quản lý cửa hàng đồ nội thất nhỏ | GVH
 - **Java:** 21 (Eclipse Temurin JDK 21)
 - **Spring Boot:** 3.5.6
 - **Salespoint Framework:** 10.1.0 (repo: `https://www.st.inf.tu-dresden.de/SalesPoint/repository`)
+  - *Lưu ý Maven:* dùng đúng `<groupId>de.tudresden.inf.st</groupId>`, `<artifactId>salespoint-framework</artifactId>`, `<version>10.1.0</version>` (không dùng `org.salespointframework`).
 - **Maven:** 3.10.2
 - **Cơ sở dữ liệu:** H2 Database dạng tệp (`./data/furniture-db`)
 - **Giao diện:** Thymeleaf + Spring Security 6 Extras (tiếng Việt, CSS thuần chạy offline)
@@ -45,7 +46,7 @@ Package gốc: `vn.edu.qnu.furniture`
 | `sales` | `SalesService` với chữ ký `public Order checkout(Cart cart, UserAccount seller)` | Lượt 3 (Mạnh) thêm `CartService` gọi `SalesService.checkout(...)`; Lượt 4 (Phao) cài đặt thân hàm `checkout(...)`; Lượt 5 (Mạnh) thêm `OrderQueryService`. |
 | `web` | `LoginController`, `DashboardController`, `GlobalUserModelAdvice`, `HomeController`, `FeaturePlaceholderController` | Các lượt 1–5 tách dần route từ `FeaturePlaceholderController` sang `ProductController`, `StockController`, `CartController`, `OrderController`. |
 
-*Lưu ý:* Cột **Người code** trong bản nháp `class-glossary.md` (19/12) và kế hoạch mới nhất `Ke_hoach_phan_cong_Nhom3_v2` (24/12) có sự hoán đổi giữa Mạnh và Phao; Tiến cần cập nhật lại cột này trong `docs/class-glossary.md` cho thống nhất.
+*Ghi chú:* Cột **Người code** đã được đồng bộ với `docs/class-glossary.md` bản ngày 24/12/2026.
 
 ## 5. Kịch bản kiểm tra quyền URL mẫu (BR-09)
 - **`employee`:** vào `/manager/dashboard`, `/products/manage`, `/inventory/import`, `/orders/all`, `/h2-console` → bị chặn **403**.
