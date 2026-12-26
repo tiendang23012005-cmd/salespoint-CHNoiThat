@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Nhập kho', 'inventory', ~{::main})}">
+<body>
+<main>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-error"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- FORM NHẬP KHO -->
+    <div class="panel" id="form-nhap-kho">
+
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;">Nhập thêm hàng</h3>
+                <p style="font-size: 13.5px; color: var(--muted);">
+                    Chọn sản phẩm và nhập số lượng hàng nhận được.
+                </p>
+            </div>
+        </div>
+
+        <form th:action="@{/inventory/import}" method="post">
+
+            <div style="display: grid;
+                        grid-template-columns: 2fr 1fr auto;
+                        gap: 12px;
+                        align-items: end;">
+
+                <div>
+                    <label for="productId">Sản phẩm</label>
+
+                    <select id="productId"
+                            name="productId"
+                            class="form-control"
+                            required>
+
+                        <option value="">-- Chọn sản phẩm --</option>
+
+                        <option th:each="product : ${products}"
+                                th:value="${product.id}"
+                                th:text="${product.productCode + ' - ' + product.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="quantity">Số lượng nhập</label>
+
+                    <input id="quantity"
+                           name="quantity"
+                           type="number"
+                           min="1"
+                           step="1"
+                           class="form-control"
+                           placeholder="Nhập số lượng"
+                           required>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary">
+                        Xác nhận nhập kho
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- LỊCH SỬ NHẬP KHO -->
+    <div class="panel">
+
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;">Lịch sử nhập kho</h3>
+                <p style="font-size: 13.5px; color: var(--muted);">
+                    Theo dõi các lần nhập hàng đã được ghi nhận.
+                </p>
+            </div>
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(receipts)}">
+            Chưa có lịch sử nhập kho.
+        </div>
+
+        <div class="table-wrap"
+             th:unless="${#lists.isEmpty(receipts)}">
+
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th class="text-right">Số lượng nhập</th>
+                    <th>Thời gian nhập</th>
+                    <th>Người thực hiện</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="receipt : ${receipts}">
+
+                    <td>
+                        <span class="code-tag"
+                              th:text="${receipt.product.productCode}">
+                        </span>
+                    </td>
+
+                    <td th:text="${receipt.product.name}"></td>
+
+                    <td class="text-right"
+                        th:text="${receipt.quantity}">
+                    </td>
+
+                    <td th:text="${#temporals.format(receipt.receivedAt, 'dd/MM/yyyy HH:mm:ss')}">
+                    </td>
+
+                    <td th:text="${receipt.receivedBy.username}"></td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="margin-top: 16px;">
+        <a th:href="@{/inventory}" class="btn btn-secondary">
+            Quay lại tồn kho
+        </a>
+    </div>
+
+</main>
+</body>
+</html>

@@ -46,7 +46,15 @@ Quy ước cột: `Mã` | `Chức năng` | `Các bước` | `Dữ liệu vào` |
 
 | Mã | Chức năng | Các bước | Dữ liệu vào | Kết quả mong đợi | Kết quả thực tế | Đạt hay không | Người chạy | Ngày |
 |---|---|---|---|---|---|---|---|---|
-| *(Phao bổ sung)* | | | | | | | | |
+| TC-02-01 | Manager xem danh sách tồn kho | Đăng nhập Manager, truy cập `/inventory` | Tài khoản Manager | Hiển thị danh sách sản phẩm, tồn kho và dữ liệu stockMap | HTTP 200, model có products, stockMap; sản phẩm CH-001 hiển thị | Đạt | Phao | 27/12/2026 |
+| TC-02-02 | Employee xem danh sách tồn kho | Đăng nhập Employee, truy cập `/inventory` | Tài khoản Employee | Employee xem được danh sách tồn kho | HTTP 200, model có products, stockMap; isManager = false | Đạt | Phao | 27/12/2026 |
+| TC-02-03 | Manager xem trang nhập kho và lịch sử | Đăng nhập Manager, truy cập `/inventory/import` | Tài khoản Manager | Hiển thị form nhập kho và danh sách lịch sử nhập | HTTP 200, model có products, receipts | Đạt | Phao | 27/12/2026 |
+| TC-02-04 | Employee không được nhập kho | Đăng nhập Employee, truy cập GET và POST `/inventory/import` | Employee, số lượng 5 | Từ chối cả truy cập trang nhập và gửi yêu cầu nhập kho | Cả hai yêu cầu trả HTTP 403 | Đạt | Phao | 27/12/2026 |
+| TC-02-05 | Nhập kho thành công | Manager chọn sản phẩm CH-001, nhập số lượng 5 và gửi form | CH-001, quantity = 5 | Tồn kho tăng 5; lưu lịch sử gồm sản phẩm, số lượng, thời gian và người nhập | Tồn kho tăng đúng 5; có thêm một StockReceipt, người nhập là manager | Đạt | Phao | 27/12/2026 |
+| TC-02-06 | Kiểm tra số lượng nhập không hợp lệ | Manager gửi form với số lượng rỗng, 0, âm, thập phân hoặc vượt giới hạn int | Rỗng, 0, -1, 1.5, 2147483648 | Từ chối dữ liệu; tồn kho và lịch sử nhập không thay đổi | Các yêu cầu bị từ chối; tồn kho và số bản ghi StockReceipt giữ nguyên | Đạt | Phao | 27/12/2026 |
+| TC-02-07 | StockService từ chối số lượng không hợp lệ | Gọi importStock với số lượng 0 và -5 | CH-001, quantity = 0 hoặc -5 | Ném IllegalArgumentException; không thay đổi tồn kho và lịch sử | Cả hai trường hợp ném đúng ngoại lệ; dữ liệu không thay đổi | Đạt | Phao | 27/12/2026 |
+| TC-02-08 | Từ chối sản phẩm không tồn tại | Gọi importStock với ProductIdentifier không tồn tại | UNKNOWN-PRODUCT-ID, quantity = 5 | Ném IllegalArgumentException; không lưu lịch sử nhập | Ném đúng ngoại lệ với thông báo sản phẩm không tồn tại; không phát sinh StockReceipt | Đạt | Phao | 27/12/2026 |
+| TC-02-09 | Từ chối tài khoản người nhập không tồn tại | Gọi importStock với username không tồn tại | CH-001, quantity = 5, unknown-user | Ném IllegalArgumentException; không tăng tồn kho và không lưu lịch sử | Ném đúng ngoại lệ với thông báo không tìm thấy tài khoản; dữ liệu không thay đổi | Đạt | Phao | 27/12/2026 |
 
 ---
 

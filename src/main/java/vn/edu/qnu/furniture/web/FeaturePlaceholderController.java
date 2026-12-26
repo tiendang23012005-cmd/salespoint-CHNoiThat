@@ -1,3 +1,4 @@
+
 package vn.edu.qnu.furniture.web;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,31 +11,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * Giu cho cac route Luot 1..5 (hien thi "Dang phat trien") va trang tu choi truy cap 403.
- * Khi trien khai that, tach tung route sang ProductController, StockController, CartController, OrderController.
+ * Giữ các route placeholder cho những chức năng chưa triển khai
+ * và trang từ chối truy cập 403.
+ *
+ * Inventory chính thức được xử lý bởi StockController.
  */
 @Controller
 public class FeaturePlaceholderController {
-
-    @GetMapping("/inventory")
-    @PreAuthorize("hasAnyRole('MANAGER', 'EMPLOYEE')")
-    public String viewInventory(Model model) {
-        return comingSoon(model, "inventory",
-                "Xem tồn kho",
-                "Lượt 2 – Nguyễn Tấn Phao",
-                "FR-05, UC-07",
-                "Theo dõi số lượng tồn kho hiện tại qua UniqueInventoryItem của Salespoint.");
-    }
-
-    @GetMapping("/inventory/import")
-    @PreAuthorize("hasRole('MANAGER')")
-    public String importInventory(Model model) {
-        return comingSoon(model, "inventory-import",
-                "Nhập thêm hàng & Lịch sử nhập kho",
-                "Lượt 2 – Nguyễn Tấn Phao",
-                "FR-06, UC-03",
-                "Ghi nhận phiếu nhập hàng (StockReceipt) và cộng tồn kho trên Salespoint Inventory.");
-    }
 
     @GetMapping("/cart")
     @PreAuthorize("hasRole('EMPLOYEE')")
@@ -77,24 +60,40 @@ public class FeaturePlaceholderController {
     }
 
     @RequestMapping("/access-denied")
-    public String accessDenied(HttpServletRequest request, HttpServletResponse response, Model model) {
+    public String accessDenied(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            Model model) {
+
         response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-        Object originalUri = request.getAttribute("jakarta.servlet.forward.request_uri");
-        model.addAttribute("requestedUri", originalUri != null ? originalUri.toString() : request.getRequestURI());
+
+        Object originalUri = request.getAttribute(
+                "jakarta.servlet.forward.request_uri");
+
+        model.addAttribute(
+                "requestedUri",
+                originalUri != null
+                        ? originalUri.toString()
+                        : request.getRequestURI()
+        );
+
         return "error/403";
     }
 
-    private String comingSoon(Model model,
-                              String activeMenu,
-                              String featureName,
-                              String ownerPhase,
-                              String requirementCode,
-                              String description) {
+    private String comingSoon(
+            Model model,
+            String activeMenu,
+            String featureName,
+            String ownerPhase,
+            String requirementCode,
+            String description) {
+
         model.addAttribute("activeMenu", activeMenu);
         model.addAttribute("featureName", featureName);
         model.addAttribute("ownerPhase", ownerPhase);
         model.addAttribute("requirementCode", requirementCode);
         model.addAttribute("featureDescription", description);
+
         return "common/coming-soon";
     }
 }
