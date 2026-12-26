@@ -16,26 +16,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class FeaturePlaceholderController {
 
-    @GetMapping("/products")
-    @PreAuthorize("hasAnyRole('MANAGER', 'EMPLOYEE')")
-    public String viewProducts(Model model) {
-        return comingSoon(model, "products",
-                "Xem và tìm kiếm sản phẩm",
-                "Lượt 1 – Trần Văn Mạnh",
-                "FR-03, UC-06",
-                "Danh sách, tìm kiếm theo tên/mã và xem chi tiết sản phẩm nội thất.");
-    }
-
-    @GetMapping("/products/manage")
-    @PreAuthorize("hasRole('MANAGER')")
-    public String manageProducts(Model model) {
-        return comingSoon(model, "products-manage",
-                "Quản lý thông tin sản phẩm",
-                "Lượt 1 – Trần Văn Mạnh",
-                "FR-04, UC-02",
-                "Thêm mới, cập nhật và ngừng kinh doanh sản phẩm (xóa mềm bằng BusinessStatus.DISCONTINUED).");
-    }
-
     @GetMapping("/inventory")
     @PreAuthorize("hasAnyRole('MANAGER', 'EMPLOYEE')")
     public String viewInventory(Model model) {

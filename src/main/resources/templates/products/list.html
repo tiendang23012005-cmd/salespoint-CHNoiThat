@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Danh sách sản phẩm', 'products', ~{::main})}">
+<body>
+<main>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="panel">
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;">Danh mục sản phẩm nội thất</h3>
+                <p style="font-size: 13.5px; color: var(--muted);" th:if="${isManager}">
+                    Chế độ Quản lý: hiển thị tất cả sản phẩm kèm trạng thái kinh doanh
+                    (<strong th:text="${#lists.size(products)}">0</strong> sản phẩm).
+                </p>
+                <p style="font-size: 13.5px; color: var(--muted);" th:unless="${isManager}">
+                    Chỉ hiển thị các sản phẩm đang kinh doanh phục vụ tư vấn &amp; bán hàng
+                    (<strong th:text="${#lists.size(products)}">0</strong> sản phẩm).
+                </p>
+            </div>
+            <div th:if="${isManager}">
+                <a class="btn btn-primary btn-sm" th:href="@{/products/manage}">Quản lý sản phẩm</a>
+            </div>
+        </div>
+
+        <form class="search-bar" th:action="@{/products}" method="get">
+            <input type="text"
+                   name="keyword"
+                   class="form-control"
+                   th:value="${keyword}"
+                   placeholder="Tìm theo tên hoặc mã sản phẩm (ví dụ: CH-001, gỗ sồi)...">
+            <select name="category" class="form-control search-select">
+                <option value="">Tất cả danh mục</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat.name()}"
+                        th:text="${cat.displayName}"
+                        th:selected="${selectedCategory == cat}">
+                    Danh mục
+                </option>
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Tìm kiếm</button>
+            <a class="btn btn-outline btn-sm"
+               th:if="${!#strings.isEmpty(keyword) or selectedCategory != null}"
+               th:href="@{/products}">Đặt lại</a>
+        </form>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(products)}">
+            Không tìm thấy sản phẩm nào phù hợp với điều kiện tìm kiếm.
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(products)}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th class="text-right">Giá bán (VNĐ)</th>
+                    <th>Kích thước (D×R×C)</th>
+                    <th>Tồn kho</th>
+                    <th th:if="${isManager}">Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="product : ${products}"
+                    th:with="stock=${stockMap[product.id.toString()] != null ? stockMap[product.id.toString()] : 0}">
+                    <td><span class="code-tag" th:text="${product.productCode}">CH-001</span></td>
+                    <td>
+                        <a class="product-name-link"
+                           th:href="@{/products/{id}(id=${product.id})}"
+                           th:text="${product.name}">Tên sản phẩm</a>
+                        <div class="sub-meta" th:text="${product.material + ' • ' + product.color}">Chất liệu</div>
+                    </td>
+                    <td th:text="${product.furnitureCategory.displayName}">Ghế</td>
+                    <td class="text-right price-cell" th:text="${product.formattedPrice}">1.000.000 ₫</td>
+                    <td th:text="${product.dimensionsText}">50 × 50 × 80 cm</td>
+                    <td>
+                        <span th:if="${stock == 0}" class="status-badge status-out">Hết hàng (0)</span>
+                        <span th:if="${stock > 0 and stock <= 2}" class="status-badge status-low"
+                              th:text="${stock + ' (Tồn thấp)'}">2 (Tồn thấp)</span>
+                        <span th:if="${stock > 2}" th:text="${stock}">10</span>
+                    </td>
+                    <td th:if="${isManager}">
+                        <span th:if="${product.active}" class="status-badge status-ready"
+                              th:text="${product.businessStatus.displayName}">Đang kinh doanh</span>
+                        <span th:if="${product.discontinued}" class="status-badge status-discontinued"
+                              th:text="${product.businessStatus.displayName}">Ngừng kinh doanh</span>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline btn-sm"
+                           th:href="@{/products/{id}(id=${product.id})}">Chi tiết</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+

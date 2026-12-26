@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Chi tiết sản phẩm', 'products', ~{::main})}">
+<body>
+<main>
+    <div class="panel" style="max-width: 820px;">
+        <div class="detail-header">
+            <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                    <span class="code-tag" th:text="${product.productCode}">CH-001</span>
+                    <span th:if="${product.active}" class="status-badge status-ready"
+                          th:text="${product.businessStatus.displayName}">Đang kinh doanh</span>
+                    <span th:if="${product.discontinued}" class="status-badge status-discontinued"
+                          th:text="${product.businessStatus.displayName}">Ngừng kinh doanh</span>
+                    <span th:if="${stockQuantity == 0}" class="status-badge status-out">Hết hàng</span>
+                    <span th:if="${stockQuantity > 0 and stockQuantity <= 2}" class="status-badge status-low">Tồn kho thấp</span>
+                </div>
+                <h3 th:text="${product.name}">Tên sản phẩm</h3>
+            </div>
+            <div class="price-highlight" th:text="${product.formattedPrice}">1.450.000 ₫</div>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <th>Mã sản phẩm</th>
+                <td><strong th:text="${product.productCode}">CH-001</strong></td>
+            </tr>
+            <tr>
+                <th>Danh mục</th>
+                <td th:text="${product.furnitureCategory.displayName}">Ghế</td>
+            </tr>
+            <tr>
+                <th>Giá bán</th>
+                <td>
+                    <strong th:text="${product.formattedPrice}">1.450.000 ₫</strong>
+                    <span style="color: var(--muted); font-size: 13px;"> (VNĐ, đã bao gồm thuế)</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Chất liệu</th>
+                <td th:text="${product.material}">Gỗ sồi</td>
+            </tr>
+            <tr>
+                <th>Kích thước (Dài × Rộng × Cao)</th>
+                <td>
+                    <strong th:text="${product.dimensionsText}">52 × 48 × 82 cm</strong>
+                    <span style="color: var(--muted); font-size: 13px;"
+                          th:text="${' (Dài ' + product.lengthCm + ' cm, Rộng ' + product.widthCm + ' cm, Cao ' + product.heightCm + ' cm)'}"></span>
+                </td>
+            </tr>
+            <tr>
+                <th>Màu sắc</th>
+                <td th:text="${product.color}">Vàng gỗ tự nhiên</td>
+            </tr>
+            <tr>
+                <th>Hình thức lắp ráp</th>
+                <td>
+                    <span th:text="${product.assembly.displayName}">Lắp sẵn</span>
+                    <span style="color: var(--muted); font-size: 13px;"> (Thông tin tư vấn khách hàng)</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Trạng thái kinh doanh</th>
+                <td>
+                    <span th:if="${product.active}" class="status-badge status-ready"
+                          th:text="${product.businessStatus.displayName}">Đang kinh doanh</span>
+                    <span th:if="${product.discontinued}" class="status-badge status-discontinued"
+                          th:text="${product.businessStatus.displayName}">Ngừng kinh doanh</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Tồn kho hiện tại</th>
+                <td>
+                    <strong th:text="${stockQuantity}">0</strong> sản phẩm
+                    <span th:if="${stockQuantity == 0}" class="status-badge status-out" style="margin-left: 8px;">Hết hàng</span>
+                    <span th:if="${stockQuantity > 0 and stockQuantity <= 2}" class="status-badge status-low" style="margin-left: 8px;">Tồn kho thấp</span>
+                </td>
+            </tr>
+        </table>
+
+        <div class="action-group" style="margin-top: 22px;">
+            <a class="btn btn-outline btn-sm" th:href="@{/products}">Quay lại danh sách</a>
+            <a class="btn btn-primary btn-sm"
+               th:if="${isManager}"
+               th:href="@{/products/manage/{id}/edit(id=${product.id})}">Chỉnh sửa sản phẩm</a>
+            <a class="btn btn-outline btn-sm"
+               th:if="${isManager}"
+               th:href="@{/products/manage}">Về trang quản lý</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+
