@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Quản lý tồn kho', 'inventory', ~{::main})}">
+<body>
+<main>
+
+    <!-- Thông báo kết quả -->
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-error"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- DANH SÁCH TỒN KHO -->
+    <div class="panel">
+
+
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;">
+                    Tình trạng tồn kho
+                </h3>
+
+                <p style="font-size: 13.5px; color: var(--muted);">
+                    Theo dõi số lượng tồn của từng sản phẩm trong cửa hàng
+                    (<strong th:text="${#lists.size(products)}">0</strong>
+                    sản phẩm).
+                </p>
+            </div>
+
+            <div th:if="${isManager}">
+                <a th:href="@{/inventory/import}"
+                   class="btn btn-primary">
+                    + Nhập thêm hàng
+                </a>
+            </div>
+        </div>
+
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(products)}">
+            Chưa có sản phẩm nào trong danh mục.
+        </div>
+
+        <div class="table-wrap"
+             th:unless="${#lists.isEmpty(products)}">
+
+            <table class="data-table">
+
+                <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Kích thước</th>
+                    <th class="text-right">Số lượng tồn</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="product : ${products}"
+                    th:with="stock=${stockMap[product.id.toString()] != null ? stockMap[product.id.toString()] : 0}">
+
+                    <td>
+                        <span class="code-tag"
+                              th:text="${product.productCode}">
+                            CH-001
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="product-name-link"
+                              th:text="${product.name}">
+                            Tên sản phẩm
+                        </span>
+
+                        <div class="sub-meta"
+                             th:text="${product.material + ' • ' + product.color}">
+                            Chất liệu
+                        </div>
+                    </td>
+
+                    <td th:text="${product.furnitureCategory.displayName}">
+                        Ghế
+                    </td>
+
+                    <td th:text="${product.dimensionsText}">
+                        50 × 50 × 80 cm
+                    </td>
+
+                    <td class="text-right">
+
+                        <span th:if="${stock == 0}"
+                              class="status-badge status-out">
+                            Hết hàng (0)
+                        </span>
+
+                        <span th:if="${stock > 0 and stock <= 2}"
+                              class="status-badge status-low"
+                              th:text="${stock + ' (Tồn thấp)'}">
+                            2 (Tồn thấp)
+                        </span>
+
+                        <span th:if="${stock > 2}"
+                              th:text="${stock}">
+                            10
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+</main>
+</body>
+</html>
