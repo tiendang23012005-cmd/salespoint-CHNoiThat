@@ -4,7 +4,10 @@
       th:replace="~{fragments/layout :: page('Danh sách sản phẩm', 'products', ~{::main})}">
 <body>
 <main>
-    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${successMessage}" class="alert alert-success alert-inline">
+        <span th:text="${successMessage}"></span>
+        <a th:if="${addedToCart}" class="btn btn-primary btn-sm" th:href="@{/cart}">Xem giỏ hàng</a>
+    </div>
     <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
 
     <div class="panel">
@@ -22,6 +25,11 @@
             </div>
             <div th:if="${isManager}">
                 <a class="btn btn-primary btn-sm" th:href="@{/products/manage}">Quản lý sản phẩm</a>
+            </div>
+            <div th:if="${isEmployee}">
+                <a class="btn btn-primary btn-sm" th:href="@{/cart}">
+                    <span>Xem giỏ hàng</span><span th:if="${cartItemCount > 0}" th:text="${' (' + cartItemCount + ')'}"></span>
+                </a>
             </div>
         </div>
 
@@ -90,8 +98,26 @@
                               th:text="${product.businessStatus.displayName}">Ngừng kinh doanh</span>
                     </td>
                     <td>
-                        <a class="btn btn-outline btn-sm"
-                           th:href="@{/products/{id}(id=${product.id})}">Chi tiết</a>
+                        <div class="action-group">
+                            <a class="btn btn-outline btn-sm"
+                               th:href="@{/products/{id}(id=${product.id})}">Chi tiết</a>
+                            <form th:if="${isEmployee and product.active}"
+                                  th:action="@{/cart/add}"
+                                  method="post"
+                                  class="inline-cart-form">
+                                <input type="hidden" name="productId" th:value="${product.id}">
+                                <input type="hidden" name="redirectTo" value="/products">
+                                <input type="number"
+                                       name="quantity"
+                                       class="form-control qty-input"
+                                       value="1"
+                                       min="1"
+                                       step="1"
+                                       aria-label="Số lượng"
+                                       required>
+                                <button type="submit" class="btn btn-primary btn-sm">Thêm vào giỏ</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>
                 </tbody>

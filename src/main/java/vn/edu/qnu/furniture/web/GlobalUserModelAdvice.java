@@ -1,5 +1,10 @@
 package vn.edu.qnu.furniture.web;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
+import org.salespointframework.order.Cart;
+import org.salespointframework.order.CartItem;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -9,6 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 
 import vn.edu.qnu.furniture.accounts.AccountService;
 import vn.edu.qnu.furniture.accounts.Roles;
+import vn.edu.qnu.furniture.sales.CartService;
 
 /**
  * Cung cap thong tin nguoi dung cho layout chung.
@@ -60,6 +66,31 @@ public class GlobalUserModelAdvice {
     public boolean isEmployee() {
         Authentication auth = getAuthenticated();
         return auth != null && hasAuthority(auth, "ROLE_" + Roles.EMPLOYEE_NAME);
+    }
+
+    /**
+     * Cung cap tong so luong mon hang trong gio cua EMPLOYEE cho thanh menu.
+     * Chi doc session hien co (getSession(false)), khong tu tao session moi khi chua dang nhap.
+     */
+    @ModelAttribute("cartItemCount")
+    public int cartItemCount(HttpServletRequest request) {
+        Authentication auth = getAuthenticated();
+        if (auth == null || !hasAuthority(auth, "ROLE_" + Roles.EMPLOYEE_NAME)) {
+            return 0;
+        }
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            return 0;
+        }
+        Object attr = session.getAttribute(CartService.CART_SESSION_KEY);
+        if (!(attr instanceof Cart cart) || cart.isEmpty()) {
+            return 0;
+        }
+        int total = 0;
+        for (CartItem item : cart) {
+            total += item.getQuantity().getAmount().intValue();
+        }
+        return total;
     }
 
     private Authentication getAuthenticated() {

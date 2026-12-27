@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Giỏ hàng & Tính tiền', 'cart', ~{::main})}">
+<body>
+<main>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${infoMessage}" class="alert alert-warn" th:text="${infoMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="panel">
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;">Giỏ hàng phiên bán hàng</h3>
+                <p style="font-size: 13.5px; color: var(--muted);">
+                    Thành tiền từng dòng và tổng tiền được tính hoàn toàn phía máy chủ (VNĐ, đã bao gồm thuế).
+                </p>
+            </div>
+            <a class="btn btn-outline btn-sm" th:href="@{/products}">+ Chọn thêm sản phẩm</a>
+        </div>
+
+        <div class="empty-state" th:if="${cartEmpty}">
+            <p style="margin-bottom: 14px;">Giỏ hàng hiện đang trống. Hãy chọn sản phẩm đang kinh doanh để lập đơn.</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/products}">Tìm &amp; chọn sản phẩm</a>
+        </div>
+
+        <div th:unless="${cartEmpty}">
+            <div th:if="${hasStockWarning}" class="alert alert-warn">
+                Lưu ý: Có sản phẩm trong giỏ có số lượng vượt quá tồn kho hiện tại. Hệ thống sẽ kiểm tra tồn kho bắt buộc ở bước xác nhận bán hàng.
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Mã SP</th>
+                        <th>Sản phẩm</th>
+                        <th class="text-right">Đơn giá (VNĐ)</th>
+                        <th>Tồn kho hiện tại</th>
+                        <th>Số lượng</th>
+                        <th class="text-right">Thành tiền (VNĐ)</th>
+                        <th>Thao tác</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="line : ${cartLines}">
+                        <td><span class="code-tag" th:text="${line.productCode}">CH-001</span></td>
+                        <td>
+                            <a class="product-name-link"
+                               th:href="@{/products/{id}(id=${line.productId})}"
+                               th:text="${line.productName}">Tên sản phẩm</a>
+                            <div class="sub-meta" th:text="${line.categoryName}">Danh mục</div>
+                            <span th:if="${line.discontinued}" class="status-badge status-discontinued" style="margin-top: 4px;">
+                                Đã ngừng kinh doanh
+                            </span>
+                        </td>
+                        <td class="text-right price-cell" th:text="${line.unitPriceFormatted}">1.450.000 ₫</td>
+                        <td>
+                            <div th:text="${line.stockQuantity + ' sản phẩm'}">10 sản phẩm</div>
+                            <span th:if="${line.exceedsStock}"
+                                  class="status-badge status-low"
+                                  style="margin-top: 4px;"
+                                  th:text="${'Vượt tồn hiện tại (còn ' + line.stockQuantity + ')'}">
+                                Vượt tồn hiện tại
+                            </span>
+                        </td>
+                        <td>
+                            <form class="inline-cart-form" th:action="@{/cart/update}" method="post">
+                                <input type="hidden" name="itemId" th:value="${line.itemId}">
+                                <input type="number"
+                                       name="quantity"
+                                       class="form-control qty-input"
+                                       min="1"
+                                       step="1"
+                                       th:value="${line.quantity}"
+                                       required>
+                                <button type="submit" class="btn btn-outline btn-sm">Cập nhật</button>
+                            </form>
+                        </td>
+                        <td class="text-right price-cell" th:text="${line.lineTotalFormatted}">2.900.000 ₫</td>
+                        <td>
+                            <form th:action="@{/cart/remove}" method="post" style="display: inline;">
+                                <input type="hidden" name="itemId" th:value="${line.itemId}">
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cart-summary">
+                <div class="cart-summary-info">
+                    <div>Tổng số lượng: <strong th:text="${totalQuantity}">0</strong> sản phẩm</div>
+                    <div class="cart-summary-total">
+                        Tổng tiền thanh toán: <span th:text="${totalFormatted}">0 ₫</span>
+                    </div>
+                </div>
+
+                <div class="action-group">
+                    <form th:action="@{/cart/clear}"
+                          method="post"
+                          onsubmit="return confirm('Xóa toàn bộ sản phẩm trong giỏ hàng hiện tại?');"
+                          style="display: inline;">
+                        <button type="submit" class="btn btn-outline btn-sm">Xóa toàn bộ giỏ</button>
+                    </form>
+
+                    <form th:action="@{/cart/checkout}" method="post" style="display: inline;">
+                        <button type="submit" class="btn btn-primary">Xác nhận bán hàng</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+

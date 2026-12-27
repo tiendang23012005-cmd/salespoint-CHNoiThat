@@ -51,7 +51,7 @@
                     <span>Xem tồn kho</span><span class="nav-badge">Lượt 2</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'cart'} ? ' active' : ''" th:href="@{/cart}">
-                    <span>Giỏ hàng</span><span class="nav-badge">Lượt 3</span>
+                    <span>Giỏ hàng<span th:if="${cartItemCount > 0}" th:text="${' (' + cartItemCount + ')'}"></span></span><span class="nav-badge">Lượt 3</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'checkout'} ? ' active' : ''" th:href="@{/checkout}">
                     <span>Xác nhận bán hàng</span><span class="nav-badge">Lượt 4</span>
