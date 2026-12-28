@@ -19,16 +19,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 public class FeaturePlaceholderController {
 
-    @GetMapping("/cart")
-    @PreAuthorize("hasRole('EMPLOYEE')")
-    public String cartPage(Model model) {
-        return comingSoon(model, "cart",
-                "Giỏ hàng & Tính tiền",
-                "Lượt 3 – Trần Văn Mạnh",
-                "FR-07, FR-08, UC-08",
-                "Thêm, cập nhật số lượng, xóa dòng sản phẩm và tính tổng tiền phía máy chủ.");
-    }
-
     @GetMapping("/checkout")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public String checkoutPage(Model model) {
@@ -74,8 +64,7 @@ public class FeaturePlaceholderController {
                 "requestedUri",
                 originalUri != null
                         ? originalUri.toString()
-                        : request.getRequestURI()
-        );
+                        : request.getRequestURI());
 
         return "error/403";
     }
