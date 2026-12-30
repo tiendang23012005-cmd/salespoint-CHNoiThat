@@ -11,23 +11,14 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * Giữ các route placeholder cho những chức năng chưa triển khai
- * và trang từ chối truy cập 403.
+ * Giu cac route placeholder cho chuc nang chua trien khai
+ * va trang tu choi truy cap 403.
  *
- * Inventory chính thức được xử lý bởi StockController.
+ * Checkout chinh thuc duoc xu ly boi CheckoutController.
+ * Inventory chinh thuc duoc xu ly boi StockController.
  */
 @Controller
 public class FeaturePlaceholderController {
-
-    @GetMapping("/checkout")
-    @PreAuthorize("hasRole('EMPLOYEE')")
-    public String checkoutPage(Model model) {
-        return comingSoon(model, "checkout",
-                "Xác nhận bán hàng (Thanh toán mô phỏng)",
-                "Lượt 4 – Nguyễn Tấn Phao",
-                "FR-09, FR-10, FR-11, UC-04",
-                "Gọi SalesService.checkout(Cart, UserAccount), kiểm tra tồn kho và lưu đơn hàng.");
-    }
 
     @GetMapping("/orders")
     @PreAuthorize("hasAnyRole('MANAGER', 'EMPLOYEE')")
