@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Kết quả bán hàng', 'cart', ~{::main})}">
+<body>
+<main>
+    <div class="panel">
+        <div style="text-align: center; padding: 24px 12px;">
+            <div style="font-size: 48px; margin-bottom: 12px;">✓</div>
+
+            <h2 style="margin-bottom: 8px;">
+                Thanh toán thành công!
+            </h2>
+
+            <p style="color: var(--muted);">
+                Đơn hàng đã được tạo, thanh toán mô phỏng và hoàn tất.
+                Tồn kho đã được cập nhật.
+            </p>
+        </div>
+
+        <div class="cart-summary">
+            <div class="cart-summary-info">
+                <div>
+                    Mã đơn hàng:
+                    <strong th:text="${orderId}">ORDER-ID</strong>
+                </div>
+
+                <div class="cart-summary-total">
+                    Tổng tiền:
+                    <span th:text="${totalFormatted}">0 ₫</span>
+                </div>
+
+                <div>
+                    Trạng thái:
+                    <span class="status-badge status-active">
+                        Hoàn tất
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-group" style="margin-top: 20px; justify-content: center;">
+            <a th:href="@{/products}"
+               class="btn btn-primary">
+                Tiếp tục bán hàng
+            </a>
+
+            <a th:href="@{/cart}"
+               class="btn btn-outline">
+                Xem giỏ hàng
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
