@@ -86,16 +86,16 @@ Nghiệp vụ nằm trong `service`, `controller` chỉ điều phối (NFR-05).
 |---|---|---|---|
 | `Roles`, `RegistrationForm`, `AccountService`, `SecurityConfig`, `RoleBasedAuthSuccessHandler` | `accounts` | Tiến (Lượt 0 – xong) | Vai trò, biểu mẫu đăng ký (mặc định `EMPLOYEE`), cấu hình bảo mật máy chủ (FR-01, FR-02, BR-09, NFR-02), điều hướng theo vai trò |
 | `DataInitializer` | `config` | Tiến (Lượt 0: 2 tài khoản mẫu), Mạnh (Lượt 1: 15–20 SP + tồn kho) | Khởi tạo dữ liệu mẫu an toàn khi khởi động lại H2 (NFR-08) |
-| `ProductService` | `catalog` | Mạnh (Lượt 1) | Xem, tìm theo tên/mã, thêm, sửa, ngừng/mở lại kinh doanh; kiểm tra BR-11, BR-12; tạo tồn kho 0 khi thêm SP mới |
+| `ProductService` | `catalog` | Mạnh (Lượt 1), Phao bổ sung bộ lọc EX-04 (Lượt 4b) | Xem, tìm theo tên/mã; thêm, sửa, ngừng/mở lại kinh doanh; kiểm tra BR-11, BR-12; tạo tồn kho 0 khi thêm SP mới; lọc sản phẩm theo khoảng dài, rộng, cao bằng Strategy |
 | `ProductFilterStrategy` (`LengthFilterStrategy`, `WidthFilterStrategy`, `HeightFilterStrategy`) | `catalog` | Phao (Lượt 4b – EX-04) | Áp dụng mẫu **Strategy** lọc theo khoảng dài, rộng, cao (chỉ thêm mã mới, không sửa logic sẵn có của Mạnh) |
 | `StockReceiptRepository` | `inventory` | Phao (Lượt 2) | Spring Data JPA lưu/truy vấn `StockReceipt` |
 | `StockService` | `inventory` | Phao (Lượt 2) | Xem tồn kho, ghi nhận nhập hàng (`StockReceipt`), cộng tồn kho `UniqueInventory`, BR-13 |
 | `CartService` | `sales` | Mạnh (Lượt 3) | Thêm, sửa, xóa dòng, xóa giỏ; kiểm tra BR-01, BR-02; tính thành tiền & tổng tiền máy chủ (BR-04) |
-| `SalesService` | `sales` | Tiến tạo chữ ký (Lượt 0), Phao cài đặt (Lượt 4) | Mẫu **Facade**: `checkout(Cart, UserAccount)` (BR-03..BR-08, BR-10), phát `OrderCompletedEvent` |
+| `SalesService` | `sales` | Tiến tạo chữ ký (Lượt 0), Phao cài đặt (Lượt 4) | Mẫu **Facade**: `checkout(Cart, UserAccount)` (BR-03..BR-08, BR-10), phát `OrderCompletedEvent`; sử dụng cơ chế hoàn tất đơn hàng của Salespoint để tự động cập nhật tồn kho |
 | `OrderCompletedEvent`, `OrderCompletedListener` | `sales` | Phao (Lượt 4) | Mẫu **Observer** dùng cơ chế sự kiện của Spring (`ApplicationEventPublisher` + `@EventListener`) |
 | `OrderQueryService` | `sales` | Mạnh (Lượt 5) | Tra cứu đơn theo quyền (BR-09, GĐ-12), chặn xem đơn người khác bằng URL trực tiếp, lọc theo khoảng ngày (EX-01) |
 | `HomeController`, `LoginController`, `DashboardController`, `GlobalUserModelAdvice`, `FeaturePlaceholderController` | `web` | Tiến (Lượt 0 – xong) | Điều hướng trang chủ, đăng nhập/đăng ký/hồ sơ, dashboard, thông tin người dùng layout, route giữ chỗ Lượt 1–5 và trang lỗi 403 |
-| `ProductController` | `web` | Mạnh (Lượt 1), Phao nối bộ lọc EX-04 (Lượt 4b) | Tách `/products`, `/products/manage` khỏi `FeaturePlaceholderController` |
+| `ProductController` | `web` | Mạnh (Lượt 1), Phao nối bộ lọc EX-04 (Lượt 4b) | Điều phối `/products`, `/products/manage`; nhận điều kiện lọc kích thước từ giao diện và chuyển cho `ProductService` |
 | `StockController` | `web` | Phao (Lượt 2) | Tách `/inventory`, `/inventory/import` |
 | `CartController` | `web` | Mạnh (Lượt 3) | Tách `/cart`, nút "Xác nhận bán hàng" nối sang `SalesService.checkout(...)` |
 | `CheckoutController` | `web` | Phao (Lượt 4) | Tách `/checkout`, màn hình xác nhận thanh toán mô phỏng và trang kết quả đơn vừa tạo |
@@ -136,7 +136,7 @@ Nghiệp vụ nằm trong `service`, `controller` chỉ điều phối (NFR-05).
 | Mẫu thiết kế | Vấn đề thiết kế cần giải quyết | Lý do chọn mẫu | Các lớp tham gia & trách nhiệm | Vị trí áp dụng trong code |
 |---|---|---|---|---|
 | **Facade** *(chốt áp dụng – Lượt 0/4)* | Luồng xác nhận bán phải phối hợp nhiều bước dễ lỗi (kiểm tra giỏ/trạng thái/tồn kho, tạo `Order`/`OrderLine`, trừ kho, chuyển trạng thái, phát sự kiện). | Che sự phức tạp sau một lời gọi duy nhất, giữ controller mỏng (NFR-05) và gom giao dịch `@Transactional` tại một điểm (BR-07). | `SalesService` đóng vai Facade điều phối `OrderManagement`, `UniqueInventory`, `ApplicationEventPublisher`. | `vn.edu.qnu.furniture.sales.SalesService.checkout(...)` |
-| **Strategy** *(chốt áp dụng – Lượt 4b, Phao)* | Chức năng mở rộng EX-04 cần lọc sản phẩm linh hoạt theo các tiêu chí độc lập (dài, rộng, cao) và dễ thêm tiêu chí mới mà không sửa logic lọc sẵn có. | Đóng gói từng tiêu chí lọc vào lớp riêng cùng interface; dễ kiểm thử từng tiêu chí và tuân thủ nguyên tắc đóng–mở. | `ProductFilterStrategy` (interface); `LengthFilterStrategy`, `WidthFilterStrategy`, `HeightFilterStrategy` (concrete strategies); `ProductService` (context). | `vn.edu.qnu.furniture.catalog` (EX-04, Lượt 4b) |
+| **Strategy** *(chốt áp dụng – Lượt 4b, Phao)* | Chức năng mở rộng EX-04 cần lọc sản phẩm linh hoạt theo các tiêu chí độc lập (dài, rộng, cao) và dễ thêm tiêu chí mới mà không sửa logic lọc sẵn có. | Đóng gói từng tiêu chí lọc vào lớp riêng cùng interface; dễ kiểm thử từng tiêu chí và tuân thủ nguyên tắc đóng–mở. | `ProductFilterStrategy` (interface); `LengthFilterStrategy`, `WidthFilterStrategy`, `HeightFilterStrategy` (concrete strategies); `ProductService` (context, sử dụng các strategy); `ProductController` (nhận điều kiện lọc từ giao diện). | `vn.edu.qnu.furniture.catalog` và `vn.edu.qnu.furniture.web.ProductController` (EX-04, Lượt 4b) |
 | **Observer** *(chốt áp dụng – Lượt 4, Phao)* | Khi đơn hàng hoàn tất, có thể phát sinh các tác vụ phụ (ghi log bán hàng, mở rộng cảnh báo tồn thấp sau này) không thuộc trách nhiệm cốt lõi của giao dịch bán hàng. | Tận dụng cơ chế sự kiện sẵn có của Spring, giảm phụ thuộc chặt giữa `SalesService` và các bộ xử lý hậu kỳ. | `SalesService` (publisher qua `ApplicationEventPublisher`), `OrderCompletedEvent` (event payload), `OrderCompletedListener` (subscriber dùng `@EventListener`). | `vn.edu.qnu.furniture.sales` (Lượt 4) |
 
 *Ghi chú về các mẫu không ép áp dụng (đúng đề mục 8.4 & kế hoạch mục 3.4):*
@@ -154,7 +154,7 @@ Nghiệp vụ nằm trong `service`, `controller` chỉ điều phối (NFR-05).
   ```
 - **Ràng buộc đầu vào (Phao kiểm tra ở Lượt 4):** `cart != null` và không rỗng; `seller != null`; mọi sản phẩm còn `ACTIVE` (BR-02); giá bán & số lượng hợp lệ (BR-01, BR-03); tồn kho từng dòng `>=` số lượng mua (BR-05).
 - **Khi không hợp lệ:** ném `IllegalArgumentException` / `IllegalStateException` với thông báo tiếng Việt nêu rõ tên sản phẩm và số tồn còn lại (BR-06) để Spring rollback toàn bộ giao dịch (BR-07). **Không** trả `null`, **không** nuốt ngoại lệ.
-- **Khi thành công:** tạo `Order` (`OPEN`) + `OrderLine` (sao chép tên, đơn giá lúc bán – BR-08), chuyển `OPEN -> PAID`, trừ tồn kho `UniqueInventory` (BR-07), chuyển `PAID -> COMPLETED` (BR-10), xóa sạch `cart`, phát `OrderCompletedEvent` (Observer), trả `Order`.
+- **Khi thành công:** tạo `Order` (`OPEN`) + `OrderLine` (sao chép tên, đơn giá lúc bán – BR-08), chuyển `OPEN -> PAID`, gọi cơ chế hoàn tất đơn hàng của Salespoint (`completeOrder`) để chuyển `PAID -> COMPLETED` và tự động phát sinh sự kiện trừ tồn kho (BR-07, BR-10); không tự trừ kho thủ công lần thứ hai; xóa sạch `cart`, phát `OrderCompletedEvent` (Observer), trả `Order`.
 
 ### 9.2. Điểm nối các lượt kế tiếp
 - **Lượt 1 (Mạnh – 25–26/12):** `FurnitureProduct`, `ProductService`, `ProductController`, bổ sung seed 15–20 SP (đủ 4 danh mục, có SP ngừng bán & SP tồn thấp) vào `DataInitializer`, tạo tồn kho 0 khi thêm SP mới.
@@ -175,3 +175,4 @@ Nghiệp vụ nằm trong `service`, `controller` chỉ điều phối (NFR-05).
 | 19/12/2026 | Tiến | Bản nháp đầu tiên |
 | 24/12/2026 | Tiến | Đồng bộ cột Người code theo kế hoạch Lượt 0–5, xác nhận `groupId` Maven `de.tudresden.inf.st` |
 | 24/12/2026 | Tiến | Chốt Lượt 0: thêm mục 8 (mẫu thiết kế `Facade`, `Strategy` Lượt 4b, `Observer` Lượt 4), mục 9 (hợp đồng chi tiết Lượt 0–5 & ghi chú `GĐ-11`/FR đăng ký), đồng bộ 7 sơ đồ `.puml` trong `docs/uml/` |
+| 01/01/2027 | Phao | Cập nhật tài liệu theo triển khai EX-04 bằng Strategy; bổ sung vai trò điều phối lọc của `ProductController`; cập nhật cơ chế hoàn tất đơn hàng và tự động trừ kho của Salespoint trong Lượt 4. |
