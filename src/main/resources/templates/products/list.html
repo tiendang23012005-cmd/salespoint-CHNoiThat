@@ -4,6 +4,106 @@
       th:replace="~{fragments/layout :: page('Danh sách sản phẩm', 'products', ~{::main})}">
 <body>
 <main>
+    <style>
+        .product-filter {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 18px;
+            background: #faf8f4;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .product-filter-top {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .product-filter-field {
+            min-width: 0;
+        }
+
+        .product-filter-field label {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-filter .form-control {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .dimension-filter-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .dimension-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .dimension-card {
+            min-width: 0;
+            padding: 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .dimension-card-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            color: var(--primary-dark);
+        }
+
+        .dimension-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .dimension-inputs .form-control {
+            padding: 9px 8px;
+        }
+
+        .dimension-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+            .dimension-filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .product-filter-top,
+            .dimension-filter-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .product-filter {
+                padding: 13px;
+            }
+        }
+    </style>
+
     <div th:if="${successMessage}" class="alert alert-success alert-inline">
         <span th:text="${successMessage}"></span>
         <a th:if="${addedToCart}" class="btn btn-primary btn-sm" th:href="@{/cart}">Xem giỏ hàng</a>
@@ -42,101 +142,119 @@
             </div>
         </div>
 
-        <form class="search-bar" th:action="@{/products}" method="get">
-
-            <input type="text"
-                   name="keyword"
-                   class="form-control"
-                   th:value="${keyword}"
-                   placeholder="Tìm theo tên hoặc mã sản phẩm (ví dụ: CH-001, gỗ sồi)...">
-
-            <select name="category" class="form-control search-select">
-                <option value="">Tất cả danh mục</option>
-
-                <option th:each="cat : ${categories}"
-                        th:value="${cat.name()}"
-                        th:text="${cat.displayName}"
-                        th:selected="${selectedCategory == cat}">
-                    Danh mục
-                </option>
-            </select>
-
-            <div style="width: 100%; margin-top: 10px;">
-                <p style="font-size: 13px; font-weight: 600; margin-bottom: 8px;">
-                    Lọc theo kích thước (cm)
-                </p>
-
-                <div style="display: grid;
-                            grid-template-columns: repeat(6, minmax(90px, 1fr));
-                            gap: 8px;
-                            width: 100%;">
-
-                    <input type="number"
-                           name="minLength"
+        <form class="product-filter" th:action="@{/products}" method="get">
+            <div class="product-filter-top">
+                <div class="product-filter-field">
+                    <label for="product-keyword">Tìm kiếm sản phẩm</label>
+                    <input id="product-keyword"
+                           type="text"
+                           name="keyword"
                            class="form-control"
-                           min="0"
-                           th:value="${minLength}"
-                           placeholder="Dài từ"
-                           aria-label="Chiều dài tối thiểu">
+                           th:value="${keyword}"
+                           placeholder="Nhập tên hoặc mã sản phẩm...">
+                </div>
 
-                    <input type="number"
-                           name="maxLength"
-                           class="form-control"
-                           min="0"
-                           th:value="${maxLength}"
-                           placeholder="Dài đến"
-                           aria-label="Chiều dài tối đa">
-
-                    <input type="number"
-                           name="minWidth"
-                           class="form-control"
-                           min="0"
-                           th:value="${minWidth}"
-                           placeholder="Rộng từ"
-                           aria-label="Chiều rộng tối thiểu">
-
-                    <input type="number"
-                           name="maxWidth"
-                           class="form-control"
-                           min="0"
-                           th:value="${maxWidth}"
-                           placeholder="Rộng đến"
-                           aria-label="Chiều rộng tối đa">
-
-                    <input type="number"
-                           name="minHeight"
-                           class="form-control"
-                           min="0"
-                           th:value="${minHeight}"
-                           placeholder="Cao từ"
-                           aria-label="Chiều cao tối thiểu">
-
-                    <input type="number"
-                           name="maxHeight"
-                           class="form-control"
-                           min="0"
-                           th:value="${maxHeight}"
-                           placeholder="Cao đến"
-                           aria-label="Chiều cao tối đa">
+                <div class="product-filter-field">
+                    <label for="product-category">Danh mục sản phẩm</label>
+                    <select id="product-category" name="category" class="form-control">
+                        <option value="">Tất cả danh mục</option>
+                        <option th:each="cat : ${categories}"
+                                th:value="${cat.name()}"
+                                th:text="${cat.displayName}"
+                                th:selected="${selectedCategory == cat}">
+                            Danh mục
+                        </option>
+                    </select>
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-sm">
-                Tìm kiếm
-            </button>
+            <div>
+                <div class="dimension-filter-title">
+                    Lọc theo kích thước
+                    <span style="font-size: 12px; font-weight: 400; color: var(--muted);">(cm)</span>
+                </div>
 
-            <a class="btn btn-outline btn-sm"
-               th:if="${!#strings.isEmpty(keyword)
-                        or selectedCategory != null
-                        or minLength != null
-                        or maxLength != null
-                        or minWidth != null
-                        or maxWidth != null
-                        or minHeight != null
-                        or maxHeight != null}"
-               th:href="@{/products}">
-                Đặt lại
-            </a>
+                <div class="dimension-filter-grid">
+                    <div class="dimension-card">
+                        <div class="dimension-card-title">Chiều dài</div>
+                        <div class="dimension-inputs">
+                            <input type="number"
+                                   name="minLength"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${minLength}"
+                                   placeholder="Từ"
+                                   aria-label="Chiều dài tối thiểu">
+                            <input type="number"
+                                   name="maxLength"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${maxLength}"
+                                   placeholder="Đến"
+                                   aria-label="Chiều dài tối đa">
+                        </div>
+                    </div>
+
+                    <div class="dimension-card">
+                        <div class="dimension-card-title">Chiều rộng</div>
+                        <div class="dimension-inputs">
+                            <input type="number"
+                                   name="minWidth"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${minWidth}"
+                                   placeholder="Từ"
+                                   aria-label="Chiều rộng tối thiểu">
+                            <input type="number"
+                                   name="maxWidth"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${maxWidth}"
+                                   placeholder="Đến"
+                                   aria-label="Chiều rộng tối đa">
+                        </div>
+                    </div>
+
+                    <div class="dimension-card">
+                        <div class="dimension-card-title">Chiều cao</div>
+                        <div class="dimension-inputs">
+                            <input type="number"
+                                   name="minHeight"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${minHeight}"
+                                   placeholder="Từ"
+                                   aria-label="Chiều cao tối thiểu">
+                            <input type="number"
+                                   name="maxHeight"
+                                   class="form-control"
+                                   min="0"
+                                   th:value="${maxHeight}"
+                                   placeholder="Đến"
+                                   aria-label="Chiều cao tối đa">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dimension-actions">
+                <button type="submit" class="btn btn-primary">
+                    Áp dụng bộ lọc
+                </button>
+
+                <a class="btn btn-outline"
+                   th:if="${!#strings.isEmpty(keyword)
+                            or selectedCategory != null
+                            or minLength != null
+                            or maxLength != null
+                            or minWidth != null
+                            or maxWidth != null
+                            or minHeight != null
+                            or maxHeight != null}"
+                   th:href="@{/products}">
+                    Xóa bộ lọc
+                </a>
+            </div>
         </form>
 
         <div class="empty-state" th:if="${#lists.isEmpty(products)}">
@@ -163,87 +281,59 @@
                     th:with="stock=${stockMap[product.id.toString()] != null ? stockMap[product.id.toString()] : 0}">
 
                     <td>
-                        <span class="code-tag" th:text="${product.productCode}">
-                            CH-001
-                        </span>
+                        <span class="code-tag" th:text="${product.productCode}">CH-001</span>
                     </td>
 
                     <td>
                         <a class="product-name-link"
                            th:href="@{/products/{id}(id=${product.id})}"
-                           th:text="${product.name}">
-                            Tên sản phẩm
-                        </a>
+                           th:text="${product.name}">Tên sản phẩm</a>
 
                         <div class="sub-meta"
-                             th:text="${product.material + ' • ' + product.color}">
-                            Chất liệu
-                        </div>
+                             th:text="${product.material + ' • ' + product.color}">Chất liệu</div>
                     </td>
 
-                    <td th:text="${product.furnitureCategory.displayName}">
-                        Ghế
-                    </td>
+                    <td th:text="${product.furnitureCategory.displayName}">Ghế</td>
 
                     <td class="text-right price-cell"
-                        th:text="${product.formattedPrice}">
-                        1.000.000 ₫
-                    </td>
+                        th:text="${product.formattedPrice}">1.000.000 ₫</td>
 
-                    <td th:text="${product.dimensionsText}">
-                        50 × 50 × 80 cm
-                    </td>
+                    <td th:text="${product.dimensionsText}">50 × 50 × 80 cm</td>
 
                     <td>
-                        <span th:if="${stock == 0}"
-                              class="status-badge status-out">
+                        <span th:if="${stock == 0}" class="status-badge status-out">
                             Hết hàng (0)
                         </span>
 
                         <span th:if="${stock > 0 and stock <= 2}"
                               class="status-badge status-low"
-                              th:text="${stock + ' (Tồn thấp)'}">
-                            2 (Tồn thấp)
-                        </span>
+                              th:text="${stock + ' (Tồn thấp)'}">2 (Tồn thấp)</span>
 
-                        <span th:if="${stock > 2}" th:text="${stock}">
-                            10
-                        </span>
+                        <span th:if="${stock > 2}" th:text="${stock}">10</span>
                     </td>
 
                     <td th:if="${isManager}">
                         <span th:if="${product.active}"
                               class="status-badge status-ready"
-                              th:text="${product.businessStatus.displayName}">
-                            Đang kinh doanh
-                        </span>
+                              th:text="${product.businessStatus.displayName}">Đang kinh doanh</span>
 
                         <span th:if="${product.discontinued}"
                               class="status-badge status-discontinued"
-                              th:text="${product.businessStatus.displayName}">
-                            Ngừng kinh doanh
-                        </span>
+                              th:text="${product.businessStatus.displayName}">Ngừng kinh doanh</span>
                     </td>
 
                     <td>
                         <div class="action-group">
                             <a class="btn btn-outline btn-sm"
-                               th:href="@{/products/{id}(id=${product.id})}">
-                                Chi tiết
-                            </a>
+                               th:href="@{/products/{id}(id=${product.id})}">Chi tiết</a>
 
                             <form th:if="${isEmployee and product.active}"
                                   th:action="@{/cart/add}"
                                   method="post"
                                   class="inline-cart-form">
 
-                                <input type="hidden"
-                                       name="productId"
-                                       th:value="${product.id}">
-
-                                <input type="hidden"
-                                       name="redirectTo"
-                                       value="/products">
+                                <input type="hidden" name="productId" th:value="${product.id}">
+                                <input type="hidden" name="redirectTo" value="/products">
 
                                 <input type="number"
                                        name="quantity"
@@ -254,8 +344,7 @@
                                        aria-label="Số lượng"
                                        required>
 
-                                <button type="submit"
-                                        class="btn btn-primary btn-sm">
+                                <button type="submit" class="btn btn-primary btn-sm">
                                     Thêm vào giỏ
                                 </button>
                             </form>
