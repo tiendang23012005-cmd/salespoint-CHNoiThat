@@ -1,11 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="vi"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{fragments/layout :: page('Nhập kho', 'inventory', ~{::main})}">
+      th:replace="~{fragments/layout :: page('Nhập kho', 'inventory-import', ~{::main})}">
 <body>
 <main>
-
     <div th:if="${successMessage}"
          class="alert alert-success"
          th:text="${successMessage}">
@@ -16,9 +14,7 @@
          th:text="${errorMessage}">
     </div>
 
-    <!-- FORM NHẬP KHO -->
     <div class="panel" id="form-nhap-kho">
-
         <div class="toolbar">
             <div>
                 <h3 style="margin-bottom: 4px;">Nhập thêm hàng</h3>
@@ -29,22 +25,18 @@
         </div>
 
         <form th:action="@{/inventory/import}" method="post">
-
             <div style="display: grid;
-                        grid-template-columns: 2fr 1fr auto;
+                        grid-template-columns: minmax(0, 2fr) minmax(160px, 1fr) auto;
                         gap: 12px;
                         align-items: end;">
 
-                <div>
+                <div style="min-width: 0;">
                     <label for="productId">Sản phẩm</label>
-
                     <select id="productId"
                             name="productId"
                             class="form-control"
                             required>
-
                         <option value="">-- Chọn sản phẩm --</option>
-
                         <option th:each="product : ${products}"
                                 th:value="${product.id}"
                                 th:text="${product.productCode + ' - ' + product.name}">
@@ -52,9 +44,8 @@
                     </select>
                 </div>
 
-                <div>
+                <div style="min-width: 0;">
                     <label for="quantity">Số lượng nhập</label>
-
                     <input id="quantity"
                            name="quantity"
                            type="number"
@@ -70,14 +61,11 @@
                         Xác nhận nhập kho
                     </button>
                 </div>
-
             </div>
         </form>
     </div>
 
-    <!-- LỊCH SỬ NHẬP KHO -->
     <div class="panel">
-
         <div class="toolbar">
             <div>
                 <h3 style="margin-bottom: 4px;">Lịch sử nhập kho</h3>
@@ -87,14 +75,11 @@
             </div>
         </div>
 
-        <div class="empty-state"
-             th:if="${#lists.isEmpty(receipts)}">
+        <div class="empty-state" th:if="${#lists.isEmpty(receipts)}">
             Chưa có lịch sử nhập kho.
         </div>
 
-        <div class="table-wrap"
-             th:unless="${#lists.isEmpty(receipts)}">
-
+        <div class="table-wrap" th:unless="${#lists.isEmpty(receipts)}">
             <table class="data-table">
                 <thead>
                 <tr>
@@ -108,24 +93,19 @@
 
                 <tbody>
                 <tr th:each="receipt : ${receipts}">
-
                     <td>
                         <span class="code-tag"
-                              th:text="${receipt.product.productCode}">
-                        </span>
+                              th:text="${receipt.product.productCode}"></span>
                     </td>
 
                     <td th:text="${receipt.product.name}"></td>
 
                     <td class="text-right"
-                        th:text="${receipt.quantity}">
-                    </td>
+                        th:text="${receipt.quantity}"></td>
 
-                    <td th:text="${#temporals.format(receipt.receivedAt, 'dd/MM/yyyy HH:mm:ss')}">
-                    </td>
+                    <td th:text="${#temporals.format(receipt.receivedAt, 'dd/MM/yyyy HH:mm:ss')}"></td>
 
                     <td th:text="${receipt.receivedBy.username}"></td>
-
                 </tr>
                 </tbody>
             </table>
@@ -137,7 +117,6 @@
             Quay lại tồn kho
         </a>
     </div>
-
 </main>
 </body>
 </html>
