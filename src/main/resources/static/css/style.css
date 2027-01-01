@@ -122,6 +122,7 @@ a:hover { text-decoration: underline; }
 .status-discontinued { background: #eceff2; color: #52606d; }
 .status-out { background: var(--error-bg); color: var(--error-text); }
 .status-low { background: var(--warn-bg); color: var(--warn-text); }
+.status-info { background: #e6f0fb; color: #1d4e89; }
 
 .action-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .btn-danger { background: #fbeaea; border-color: #f0c2c2; color: var(--error-text); }
@@ -146,6 +147,12 @@ a:hover { text-decoration: underline; }
 .cart-summary-info { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
 .cart-summary-total { font-size: 18px; font-weight: 700; color: var(--text); }
 .cart-summary-total span { color: var(--primary); font-size: 21px; }
+
+/* Luot 5 - Tra cuu don hang & Loc ngay EX-01 */
+.filter-date-bar { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 18px; padding: 14px 16px; background: #faf8f4; border: 1px solid var(--border); border-radius: 8px; }
+.date-field { display: flex; flex-direction: column; gap: 4px; min-width: 175px; }
+.date-field label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.order-total-row td { background: #faf8f4; font-weight: 700; font-size: 15px; color: var(--primary-dark); border-top: 2px solid var(--border); }
 
 @media (max-width: 820px) {
     .app-shell { flex-direction: column; }

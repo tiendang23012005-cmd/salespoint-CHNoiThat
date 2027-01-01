@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.salespointframework.useraccount.Password.UnencryptedPassword;
 import org.salespointframework.useraccount.UserAccount;
+import org.salespointframework.useraccount.UserAccount.UserAccountIdentifier;
 import org.salespointframework.useraccount.UserAccountManagement;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -80,6 +81,30 @@ public class AccountService {
     @Transactional(readOnly = true)
     public String getDisplayNameByUsername(String username) {
         return findByUsername(username).map(this::getDisplayName).orElse(username == null ? "" : username);
+    }
+
+    /**
+     * Tra cuu tai khoan theo UserAccountIdentifier (phuc vu tra cuu nguoi lap don hang FR-12).
+     */
+    @Transactional(readOnly = true)
+    public Optional<UserAccount> findById(UserAccountIdentifier id) {
+        if (id == null) {
+            return Optional.empty();
+        }
+        return userAccountManagement.get(id);
+    }
+
+    /**
+     * Lay ten hien thi cua tai khoan theo UserAccountIdentifier (an toan voi open-in-view=false).
+     */
+    @Transactional(readOnly = true)
+    public String getDisplayNameById(UserAccountIdentifier id) {
+        return findById(id).map(this::getDisplayName).orElse("Không xác định");
+    }
+
+    @Transactional(readOnly = true)
+    public String getUsernameById(UserAccountIdentifier id) {
+        return findById(id).map(UserAccount::getUsername).orElse("");
     }
 
     @Transactional(readOnly = true)
