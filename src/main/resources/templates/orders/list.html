@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page(${isManager} ? 'Tất cả đơn hàng' : 'Đơn hàng của tôi', ${activeMenu}, ~{::main})}">
+<body>
+<main>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="panel">
+        <div class="toolbar">
+            <div>
+                <h3 style="margin-bottom: 4px;"
+                    th:text="${isManager} ? 'Lịch sử toàn bộ đơn hàng' : 'Lịch sử đơn hàng của tôi'">
+                    Lịch sử đơn hàng
+                </h3>
+                <p style="font-size: 13.5px; color: var(--muted);" th:if="${isManager}">
+                    Chế độ Quản lý: hiển thị toàn bộ đơn hàng của cửa hàng, sắp xếp mới nhất trước
+                    (<strong th:text="${#lists.size(orders)}">0</strong> đơn hàng).
+                </p>
+                <p style="font-size: 13.5px; color: var(--muted);" th:unless="${isManager}">
+                    Chỉ hiển thị các đơn hàng do chính bạn lập, sắp xếp mới nhất trước
+                    (<strong th:text="${#lists.size(orders)}">0</strong> đơn hàng).
+                </p>
+            </div>
+            <div th:if="${isEmployee}">
+                <a class="btn btn-primary btn-sm" th:href="@{/products}">+ Lập đơn mới</a>
+            </div>
+        </div>
+
+        <form class="filter-date-bar" th:action="@{${filterAction}}" method="get">
+            <div class="date-field">
+                <label for="fromDate">Từ ngày</label>
+                <input id="fromDate"
+                       type="date"
+                       name="fromDate"
+                       class="form-control"
+                       th:value="${fromDate}">
+            </div>
+            <div class="date-field">
+                <label for="toDate">Đến ngày</label>
+                <input id="toDate"
+                       type="date"
+                       name="toDate"
+                       class="form-control"
+                       th:value="${toDate}">
+            </div>
+            <div class="action-group" style="align-self: flex-end;">
+                <button type="submit" class="btn btn-primary btn-sm">Lọc theo ngày</button>
+                <a class="btn btn-outline btn-sm"
+                   th:if="${hasDateFilter}"
+                   th:href="@{${filterAction}}">Xóa lọc</a>
+            </div>
+        </form>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(orders)}">
+            <span th:if="${hasDateFilter}">Không tìm thấy đơn hàng nào trong khoảng ngày đã chọn.</span>
+            <span th:unless="${hasDateFilter}">Chưa có đơn hàng nào được ghi nhận.</span>
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(orders)}">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Thời điểm lập</th>
+                    <th>Nhân viên bán</th>
+                    <th>Số mặt hàng</th>
+                    <th class="text-right">Tổng tiền (VNĐ)</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td>
+                        <span class="code-tag"
+                              th:title="${order.orderId}"
+                              th:text="${order.shortOrderId}">ORD001</span>
+                    </td>
+                    <td th:text="${order.dateCreatedFormatted}">01/01/2027 10:00</td>
+                    <td>
+                        <div style="font-weight: 600;" th:text="${order.sellerName}">Nhân viên</div>
+                        <div class="sub-meta"
+                             th:if="${!#strings.isEmpty(order.sellerUsername)}"
+                             th:text="${'@' + order.sellerUsername}">@employee</div>
+                    </td>
+                    <td>
+                        <span th:text="${order.totalQuantity + ' sản phẩm'}">2 sản phẩm</span>
+                        <div class="sub-meta" th:text="${order.lineCount + ' dòng hàng'}">1 dòng hàng</div>
+                    </td>
+                    <td class="text-right price-cell" th:text="${order.totalFormatted}">1.450.000 ₫</td>
+                    <td>
+                        <span class="status-badge"
+                              th:classappend="${' ' + order.statusCssClass}"
+                              th:text="${order.statusLabel}">Hoàn tất</span>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline btn-sm"
+                           th:href="@{/orders/{id}(id=${order.orderId})}">Xem chi tiết</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+

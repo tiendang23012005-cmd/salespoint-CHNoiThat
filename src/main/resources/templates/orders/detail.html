@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Chi tiết đơn hàng', ${activeMenu}, ~{::main})}">
+<body>
+<main>
+    <div class="panel" style="max-width: 920px;">
+        <div class="detail-header">
+            <div>
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                    <span class="code-tag" th:text="${order.shortOrderId}">ORD001</span>
+                    <span class="status-badge"
+                          th:classappend="${' ' + order.statusCssClass}"
+                          th:text="${order.statusLabel}">Hoàn tất</span>
+                </div>
+                <h3>Chi tiết đơn hàng</h3>
+                <p style="font-size: 12.5px; color: var(--muted); margin-top: 2px;">
+                    Mã đầy đủ: <code th:text="${order.orderId}">UUID</code>
+                </p>
+            </div>
+            <div class="price-highlight" th:text="${order.totalFormatted}">1.450.000 ₫</div>
+        </div>
+
+        <table class="info-table" style="margin-bottom: 22px;">
+            <tr>
+                <th>Thời điểm lập đơn</th>
+                <td th:text="${order.dateCreatedFormatted}">01/01/2027 10:00</td>
+            </tr>
+            <tr>
+                <th>Nhân viên lập đơn</th>
+                <td>
+                    <strong th:text="${order.sellerName}">Nhân viên Bán hàng</strong>
+                    <span style="color: var(--muted); font-size: 13px;"
+                          th:if="${!#strings.isEmpty(order.sellerUsername)}"
+                          th:text="${' (' + order.sellerUsername + ')'}"></span>
+                </td>
+            </tr>
+            <tr>
+                <th>Phương thức thanh toán</th>
+                <td th:text="${order.paymentMethodLabel}">Thanh toán mô phỏng tại quầy</td>
+            </tr>
+            <tr>
+                <th>Trạng thái đơn hàng</th>
+                <td>
+                    <span class="status-badge"
+                          th:classappend="${' ' + order.statusCssClass}"
+                          th:text="${order.statusLabel}">Hoàn tất</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Tổng số sản phẩm</th>
+                <td><strong th:text="${order.totalQuantity}">0</strong> sản phẩm</td>
+            </tr>
+        </table>
+
+        <h4 style="margin-bottom: 10px; font-size: 16px;">Danh sách dòng sản phẩm đã bán</h4>
+        <p style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">
+            Tên sản phẩm và đơn giá bên dưới là bản sao lưu tại thời điểm bán hàng (không thay đổi nếu giá niêm yết sau này thay đổi).
+        </p>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm (lúc bán)</th>
+                    <th class="text-right">Đơn giá lúc bán (VNĐ)</th>
+                    <th class="text-right">Số lượng</th>
+                    <th class="text-right">Thành tiền (VNĐ)</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${order.lines}">
+                    <td><span class="code-tag" th:text="${line.productCode}">CH-001</span></td>
+                    <td style="font-weight: 600;" th:text="${line.productName}">Ghế ăn gỗ sồi Bắc Âu</td>
+                    <td class="text-right price-cell" th:text="${line.unitPriceFormatted}">1.450.000 ₫</td>
+                    <td class="text-right" th:text="${line.quantity}">1</td>
+                    <td class="text-right price-cell" th:text="${line.lineTotalFormatted}">1.450.000 ₫</td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr class="order-total-row">
+                    <td colspan="4" class="text-right">Tổng tiền thanh toán (VNĐ, đã bao gồm thuế):</td>
+                    <td class="text-right" th:text="${order.totalFormatted}">1.450.000 ₫</td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="action-group" style="margin-top: 22px;">
+            <a class="btn btn-outline btn-sm" th:href="@{${backUrl}}">Quay lại danh sách đơn hàng</a>
+            <a class="btn btn-primary btn-sm" th:href="@{/dashboard}">Về bảng điều khiển</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
+

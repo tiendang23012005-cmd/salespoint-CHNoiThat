@@ -33,7 +33,7 @@
 
                 <div>
                     Trạng thái:
-                    <span class="status-badge status-active">
+                    <span class="status-badge status-ready">
                         Hoàn tất
                     </span>
                 </div>
@@ -41,8 +41,13 @@
         </div>
 
         <div class="action-group" style="margin-top: 20px; justify-content: center;">
-            <a th:href="@{/products}"
+            <a th:href="@{/orders/{id}(id=${orderId})}"
                class="btn btn-primary">
+                Xem chi tiết đơn hàng
+            </a>
+
+            <a th:href="@{/products}"
+               class="btn btn-outline">
                 Tiếp tục bán hàng
             </a>
 

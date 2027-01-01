@@ -5,34 +5,49 @@
 <main>
     <div class="welcome-banner">
         <h3>Xin chào, <span th:text="${currentDisplayName}">Nhân viên</span>!</h3>
-        <p>Bạn đang đăng nhập với quyền <strong>Nhân viên bán hàng (EMPLOYEE)</strong>. Các chức năng chưa triển khai ở Lượt 0 hiển thị “Đang phát triển”.</p>
+        <p>Bạn đang đăng nhập với quyền <strong>Nhân viên bán hàng (EMPLOYEE)</strong>. Toàn bộ chức năng tra cứu sản phẩm, tồn kho, giỏ hàng, bán hàng và đơn hàng của bạn đã sẵn sàng.</p>
+    </div>
+
+    <div class="stat-row">
+        <div class="stat-card">
+            <div class="stat-label">Sản phẩm đang kinh doanh</div>
+            <div class="stat-value" th:text="${activeProducts}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Đơn hàng của tôi</div>
+            <div class="stat-value" th:text="${myOrdersCount}">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Sản phẩm trong giỏ hiện tại</div>
+            <div class="stat-value" th:text="${cartItemCount}">0</div>
+        </div>
     </div>
 
     <div class="card-grid">
         <div class="feature-card">
             <div class="feature-card-header"><h4>Xem &amp; tìm kiếm sản phẩm</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Tra cứu các sản phẩm đang kinh doanh (Lượt 1 – Mạnh, FR-03).</p>
+            <p>Tra cứu sản phẩm đang kinh doanh theo tên, mã hoặc kích thước để tư vấn khách (FR-03, EX-04).</p>
             <a class="btn btn-primary btn-sm" th:href="@{/products}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Xem tồn kho</h4><span class="status-badge status-dev">Đang phát triển</span></div>
-            <p>Chỉ xem số lượng tồn kho hiện tại (Lượt 2 – Phao, FR-05).</p>
-            <a class="btn btn-outline btn-sm" th:href="@{/inventory}">Mở trang</a>
+            <div class="feature-card-header"><h4>Xem tồn kho</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Kiểm tra nhanh số lượng tồn kho hiện tại trước khi tư vấn bán hàng (FR-05).</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/inventory}">Mở trang</a>
         </div>
         <div class="feature-card">
             <div class="feature-card-header"><h4>Giỏ hàng &amp; Tính tiền</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Lập giỏ hàng và tính tổng tiền phía máy chủ (Lượt 3 – Mạnh, FR-07/08).</p>
+            <p>Lập giỏ hàng, cập nhật số lượng và tính tổng tiền phía máy chủ (FR-07, FR-08).</p>
             <a class="btn btn-primary btn-sm" th:href="@{/cart}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Xác nhận bán hàng</h4><span class="status-badge status-dev">Đang phát triển</span></div>
-            <p>Thanh toán mô phỏng qua <code>SalesService.checkout(Cart, UserAccount)</code> (Lượt 4 – Phao).</p>
-            <a class="btn btn-outline btn-sm" th:href="@{/checkout}">Mở trang</a>
+            <div class="feature-card-header"><h4>Xác nhận bán hàng</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Thanh toán mô phỏng qua <code>SalesService.checkout(Cart, UserAccount)</code> và tự động trừ kho (FR-09..11).</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/checkout}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Đơn hàng của tôi</h4><span class="status-badge status-dev">Đang phát triển</span></div>
-            <p>Chỉ xem các đơn do chính bạn lập (Lượt 5 – Mạnh, FR-12 / GĐ-12).</p>
-            <a class="btn btn-outline btn-sm" th:href="@{/orders}">Mở trang</a>
+            <div class="feature-card-header"><h4>Đơn hàng của tôi</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <p>Tra cứu và lọc theo khoảng ngày các đơn hàng do chính bạn lập (FR-12, EX-01).</p>
+            <a class="btn btn-primary btn-sm" th:href="@{/orders}">Mở trang</a>
         </div>
         <div class="feature-card">
             <div class="feature-card-header"><h4>Tài khoản cá nhân</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
