@@ -6,10 +6,10 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Du lieu bieu mau dang ky tai khoan moi.
- * Khong nhan vai tro tu client; may chu luon gan EMPLOYEE (BR-09).
+ * Bieu mau them/sua tai khoan do quan ly thao tac (FR-13).
+ * Khi sua, mat khau de trong nghia la giu nguyen.
  */
-public class RegistrationForm {
+public class AccountForm {
 
     @NotBlank(message = "Tên đăng nhập không được để trống.")
     @Size(min = 4, max = 50, message = "Tên đăng nhập phải từ 4 đến 50 ký tự.")
@@ -25,12 +25,12 @@ public class RegistrationForm {
     @Size(max = 120, message = "Email tối đa 120 ký tự.")
     private String email;
 
-    @NotBlank(message = "Mật khẩu không được để trống.")
-    @Size(min = 6, max = 64, message = "Mật khẩu phải từ 6 đến 64 ký tự.")
+    @Pattern(regexp = "^$|.{6,64}", message = "Mật khẩu phải từ 6 đến 64 ký tự.")
     private String password;
 
-    @NotBlank(message = "Vui lòng xác nhận mật khẩu.")
-    private String confirmPassword;
+    @NotBlank(message = "Vui lòng chọn vai trò.")
+    @Pattern(regexp = "MANAGER|EMPLOYEE", message = "Vai trò không hợp lệ.")
+    private String role = Roles.EMPLOYEE_NAME;
 
     public String getUsername() {
         return username;
@@ -64,11 +64,11 @@ public class RegistrationForm {
         this.password = password;
     }
 
-    public String getConfirmPassword() {
-        return confirmPassword;
+    public String getRole() {
+        return role;
     }
 
-    public void setConfirmPassword(String confirmPassword) {
-        this.confirmPassword = confirmPassword;
+    public void setRole(String role) {
+        this.role = role;
     }
 }

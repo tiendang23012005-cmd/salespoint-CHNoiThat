@@ -18,7 +18,7 @@ Nhóm 3 – Đề tài 22: Quản lý cửa hàng đồ nội thất nhỏ | GVH
 | Quản lý cửa hàng (`MANAGER`) | `manager` | `Manager@123` | `/manager/dashboard` |
 | Nhân viên bán hàng (`EMPLOYEE`) | `employee` | `Employee@123` | `/employee/dashboard` |
 
-Tài khoản tự đăng ký tại `/register` luôn được gán vai trò **`EMPLOYEE`** ở phía máy chủ (`BR-09`).
+Không có chức năng tự đăng ký. Quản lý thêm, sửa, xóa (vô hiệu hóa), khôi phục và đổi vai trò tài khoản tại `/manager/accounts` (`FR-13`).
 
 ## 3. Hướng dẫn import & chạy trên Eclipse
 1. Clone kho Git (hoặc giải nén ZIP) vào thư mục không dấu tiếng Việt (ví dụ `D:\salespoint-CHNoiThat`).
@@ -30,7 +30,7 @@ Tài khoản tự đăng ký tại `/register` luôn được gán vai trò **`E
    - Chạy trong terminal tại thư mục dự án: `mvn spring-boot:run`.
 6. Truy cập trình duyệt: `http://localhost:8080`
    - Đăng nhập: `http://localhost:8080/login`
-   - Đăng ký: `http://localhost:8080/register`
+   - Quản lý tài khoản (chỉ `MANAGER`): `http://localhost:8080/manager/accounts`
    - H2 Console (chỉ `MANAGER`): `http://localhost:8080/h2-console`  
      JDBC URL: `jdbc:h2:file:./data/furniture-db;AUTO_SERVER=TRUE` | User: `sa` | Password: *(trống)*
 
@@ -39,7 +39,7 @@ Package gốc: `vn.edu.qnu.furniture`
 
 | Package | Lớp có trong Lượt 0 | Kế hoạch bàn giao (theo `Ke_hoach_phan_cong_Nhom3_v2`) |
 |---|---|---|
-| `accounts` | `Roles`, `RegistrationForm`, `AccountService`, `SecurityConfig`, `RoleBasedAuthSuccessHandler` | Khớp mục 3 & 5 của `docs/class-glossary.md` (dùng `UserAccount`, `UserAccountManagement`, `Role` của Salespoint). |
+| `accounts` | `Roles`, `AccountForm`, `AccountService`, `SecurityConfig`, `RoleBasedAuthSuccessHandler` | Khớp mục 3 & 5 của `docs/class-glossary.md` (dùng `UserAccount`, `UserAccountManagement`, `Role` của Salespoint). |
 | `config` | `DataInitializer` *(implements `org.salespointframework.core.DataInitializer`)* | Lượt 0: 2 tài khoản mẫu. Lượt 1 (Mạnh): bổ sung seed 15–20 sản phẩm + tồn kho. |
 | `catalog` | `FurnitureCategory`, `BusinessStatus`, `AssemblyType` | Lượt 1 (Mạnh): `FurnitureProduct`, `ProductService`. Lượt 4b (Phao): EX-04 mẫu **Strategy** (`ProductFilterStrategy`, `LengthFilterStrategy`, `WidthFilterStrategy`, `HeightFilterStrategy`). |
 | `inventory` | `package-info.java` | Lượt 2 (Phao): `StockReceipt`, `StockReceiptRepository`, `StockService` trên nền `UniqueInventory`/`UniqueInventoryItem`. |

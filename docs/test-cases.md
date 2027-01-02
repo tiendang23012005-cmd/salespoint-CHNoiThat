@@ -14,14 +14,20 @@ Quy ước cột: `Mã` | `Chức năng` | `Các bước` | `Dữ liệu vào` |
 | TC-00-02 | Đăng nhập tài khoản MANAGER | Mở `/login`, nhập thông tin quản lý, bấm Đăng nhập | `manager` / `Manager@123` | Chuyển vào `/manager/dashboard`, menu hiện mục Quản lý, thấy số tài khoản H2 và thẻ chức năng có nhãn "Đang phát triển" | | | | |
 | TC-00-03 | Đăng nhập tài khoản EMPLOYEE | Đăng xuất, mở `/login`, nhập thông tin nhân viên | `employee` / `Employee@123` | Chuyển vào `/employee/dashboard`, menu hiện mục Bán hàng (không hiện mục quản lý sản phẩm/nhập hàng/tất cả đơn) | | | | |
 | TC-00-04 | Đăng nhập sai mật khẩu | Mở `/login`, nhập sai mật khẩu | `manager` / `sai123` | Ở lại `/login?error`, hiển thị thông báo lỗi tiếng Việt rõ ràng | | | | |
-| TC-00-05 | Đăng ký tài khoản mới (FR mới, BR-09) | Mở `/register`, điền hợp lệ, bấm Đăng ký | `nvtest` / `Test User` / `nvtest@qnu.local` / `Test@123` / `Test@123` | Chuyển về `/login` kèm thông báo thành công; đăng nhập `nvtest` vào `/employee/dashboard` và `/account/profile` hiện vai trò `Nhân viên bán hàng` | | | | |
-| TC-00-06 | Đăng ký kiểm tra lỗi dữ liệu | Thử trùng `username` hoặc mật khẩu xác nhận không khớp | `manager` (trùng), hoặc `Test@123` vs `Test@456` | Ở lại `/register`, hiển thị thông báo lỗi tiếng Việt, không tạo tài khoản mới | | | | |
+| TC-00-05 | Thêm tài khoản (FR-13) | Đăng nhập `manager`, vào `/manager/accounts`, bấm Thêm tài khoản, lưu | `nvtest` / `Test User` / `nvtest@qnu.local` / `Test@123` / Nhân viên | Có trong danh sách; đăng nhập `nvtest` vào `/employee/dashboard` | | | | |
+| TC-00-06 | Thêm tài khoản trùng dữ liệu | Thêm tài khoản trùng tên đăng nhập hoặc email | `manager` | Báo lỗi tiếng Việt, không tạo | | | | |
 | TC-00-07 | Đăng xuất (FR-01) | Đang đăng nhập, nhấn nút **Đăng xuất** trên thanh trên cùng | Phiên đăng nhập hợp lệ | Hủy phiên (`JSESSIONID`), chuyển về `/login?logout`; bấm Back hoặc vào `/dashboard` bị đẩy lại về `/login` | | | | |
 | TC-00-08 | Chặn quyền 403 đối với EMPLOYEE (BR-09) | Đăng nhập `employee`, gõ lần lượt `/manager/dashboard`, `/products/manage`, `/inventory/import`, `/orders/all`, `/h2-console` | Phiên `EMPLOYEE` | Tất cả trả HTTP **403** và hiển thị trang từ chối truy cập tiếng Việt (`error/403.html`) | | | | |
 | TC-00-09 | Chặn quyền 403 đối với MANAGER (BR-09, GĐ-12) | Đăng nhập `manager`, gõ lần lượt `/employee/dashboard`, `/cart`, `/checkout` | Phiên `MANAGER` | Tất cả trả HTTP **403** và hiển thị trang từ chối truy cập | | | | |
 | TC-00-10 | Kiểm tra thẻ "Đang phát triển" trên Dashboard | Khi đăng nhập `manager` và `employee`, bấm thử các nút mở trang sản phẩm/tồn kho/giỏ/bán hàng/đơn hàng | Theo đúng quyền từng vai trò | Hiển thị trang thông báo "Đang phát triển" đúng tên lượt phụ trách, không văng lỗi 404/500 | | | | |
 | TC-00-11 | Lưu bền H2 sau khi khởi động lại (NFR-08) | Tắt server, chạy lại `FurnitureApplication`, đăng nhập `nvtest` đã tạo ở TC-00-05 | `nvtest` / `Test@123` | Đăng nhập thành công; vẫn còn đúng 3 tài khoản (không bị tạo trùng `manager`/`employee`) | | | | |
 | TC-00-12 | Mật khẩu không lưu văn bản thuần (NFR-02) | Đăng nhập `manager`, mở `/h2-console` (`jdbc:h2:file:./data/furniture-db;AUTO_SERVER=TRUE`, user `sa`), truy vấn bảng tài khoản Salespoint | Không mật khẩu DB | Cột password chứa chuỗi băm mã hóa (không thấy `Manager@123` hay `Employee@123` dạng rõ) | | | | |
+| TC-00-13 | Sửa tài khoản, đặt lại mật khẩu | Bấm Sửa `nvtest`, đổi họ tên và mật khẩu | `Moi@1234` | Hiện tên mới; đăng nhập được bằng mật khẩu mới | | | | |
+| TC-00-14 | Đổi vai trò | Sửa `nvtest` thành Quản lý, đăng nhập lại | Vai trò Quản lý | Vào được `/manager/dashboard` | | | | |
+| TC-00-15 | Xóa và khôi phục | Xóa `nvtest`, thử đăng nhập; rồi Khôi phục | `nvtest` | Khi đã xóa không đăng nhập được; khôi phục thì được | | | | |
+| TC-00-16 | Chặn tự xóa, tự hạ quyền | `manager` xóa hoặc đổi vai trò chính mình | `manager` | Bị từ chối, có thông báo | | | | |
+| TC-00-17 | Phiên đang mở bị thay đổi | Trình duyệt 1 đăng nhập `nvtest`; trình duyệt 2 quản lý xóa `nvtest`; trình duyệt 1 tải lại | `nvtest` | Về `/login?changed` | | | | |
+| TC-00-18 | Chặn quyền trang tài khoản | Đăng nhập `employee`, gõ `/manager/accounts` | Phiên `EMPLOYEE` | HTTP 403 | | | | |
 
 ---
 
