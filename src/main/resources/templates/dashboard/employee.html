@@ -5,7 +5,7 @@
 <main>
     <div class="welcome-banner">
         <h3>Xin chào, <span th:text="${currentDisplayName}">Nhân viên</span>!</h3>
-        <p>Bạn đang đăng nhập với quyền <strong>Nhân viên bán hàng (EMPLOYEE)</strong>. Toàn bộ chức năng tra cứu sản phẩm, tồn kho, giỏ hàng, bán hàng và đơn hàng của bạn đã sẵn sàng.</p>
+        <p>Bạn đang đăng nhập với quyền <strong>Nhân viên bán hàng</strong>. Toàn bộ chức năng tra cứu sản phẩm, tồn kho, giỏ hàng, bán hàng và đơn hàng của bạn đã sẵn sàng.</p>
     </div>
 
     <div class="stat-row">
@@ -25,32 +25,32 @@
 
     <div class="card-grid">
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Xem &amp; tìm kiếm sản phẩm</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Tra cứu sản phẩm đang kinh doanh theo tên, mã hoặc kích thước để tư vấn khách (FR-03, EX-04).</p>
+            <div class="feature-card-header"><h4>Xem &amp; tìm kiếm sản phẩm</h4></div>
+            <p>Tra cứu sản phẩm đang kinh doanh theo tên, mã hoặc kích thước để tư vấn khách hàng.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/products}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Xem tồn kho</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Kiểm tra nhanh số lượng tồn kho hiện tại trước khi tư vấn bán hàng (FR-05).</p>
+            <div class="feature-card-header"><h4>Xem tồn kho</h4></div>
+            <p>Kiểm tra nhanh số lượng tồn kho hiện tại trước khi tư vấn bán hàng.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/inventory}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Giỏ hàng &amp; Tính tiền</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Lập giỏ hàng, cập nhật số lượng và tính tổng tiền phía máy chủ (FR-07, FR-08).</p>
+            <div class="feature-card-header"><h4>Giỏ hàng &amp; Tính tiền</h4></div>
+            <p>Lập giỏ hàng, cập nhật số lượng và tính tổng tiền đơn hàng.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/cart}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Xác nhận bán hàng</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Thanh toán mô phỏng qua <code>SalesService.checkout(Cart, UserAccount)</code> và tự động trừ kho (FR-09..11).</p>
+            <div class="feature-card-header"><h4>Xác nhận bán hàng</h4></div>
+            <p>Xác nhận thanh toán tại quầy, tạo đơn hàng và tự động cập nhật tồn kho.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/checkout}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Đơn hàng của tôi</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
-            <p>Tra cứu và lọc theo khoảng ngày các đơn hàng do chính bạn lập (FR-12, EX-01).</p>
+            <div class="feature-card-header"><h4>Đơn hàng của tôi</h4></div>
+            <p>Tra cứu và lọc theo khoảng ngày các đơn hàng do chính bạn lập.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/orders}">Mở trang</a>
         </div>
         <div class="feature-card">
-            <div class="feature-card-header"><h4>Tài khoản cá nhân</h4><span class="status-badge status-ready">Sẵn sàng</span></div>
+            <div class="feature-card-header"><h4>Tài khoản cá nhân</h4></div>
             <p>Xem thông tin tài khoản hiện hành và vai trò đã đăng nhập.</p>
             <a class="btn btn-primary btn-sm" th:href="@{/account/profile}">Xem hồ sơ</a>
         </div>
