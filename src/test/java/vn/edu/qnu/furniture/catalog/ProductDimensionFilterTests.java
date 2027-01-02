@@ -198,5 +198,21 @@ class ProductDimensionFilterTests {
         )
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("chiều dài");
+
+        assertThatThrownBy(() ->
+                productService.searchProducts(
+                        null,
+                        null,
+                        false,
+                        -1,
+                        null,
+                        null,
+                        null,
+                        null,
+                        null
+                )
+        )
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("không được nhỏ hơn 0");
     }
 }

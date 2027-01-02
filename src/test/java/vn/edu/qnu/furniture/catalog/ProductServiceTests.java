@@ -30,6 +30,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.FileSystemUtils;
 
 import vn.edu.qnu.furniture.FurnitureApplication;
 
@@ -323,19 +324,23 @@ class ProductServiceTests {
                 "--spring.h2.console.enabled=false"
         };
 
-        try (ConfigurableApplicationContext firstRun = SpringApplication.run(FurnitureApplication.class, args)) {
-            ProductService svc1 = firstRun.getBean(ProductService.class);
-            assertThat(svc1.findAllForRole(true)).hasSize(18);
-            svc1.createProduct(validForm("CH-006", "Ghế ăn gỗ tần bì"));
-            assertThat(svc1.findAllForRole(true)).hasSize(19);
-        }
+        try {
+            try (ConfigurableApplicationContext firstRun = SpringApplication.run(FurnitureApplication.class, args)) {
+                ProductService svc1 = firstRun.getBean(ProductService.class);
+                assertThat(svc1.findAllForRole(true)).hasSize(18);
+                svc1.createProduct(validForm("CH-006", "Ghế ăn gỗ tần bì"));
+                assertThat(svc1.findAllForRole(true)).hasSize(19);
+            }
 
-        try (ConfigurableApplicationContext secondRun = SpringApplication.run(FurnitureApplication.class, args)) {
-            ProductService svc2 = secondRun.getBean(ProductService.class);
-            assertThat(svc2.findAllForRole(true)).hasSize(19);
-            assertThat(svc2.findByProductCode("CH-006")).isPresent();
-            assertThat(svc2.getStockQuantity(svc2.findByProductCode("CH-006").orElseThrow())).isZero();
-            assertThat(svc2.getStockQuantity(svc2.findByProductCode("CH-001").orElseThrow())).isEqualTo(15L);
+            try (ConfigurableApplicationContext secondRun = SpringApplication.run(FurnitureApplication.class, args)) {
+                ProductService svc2 = secondRun.getBean(ProductService.class);
+                assertThat(svc2.findAllForRole(true)).hasSize(19);
+                assertThat(svc2.findByProductCode("CH-006")).isPresent();
+                assertThat(svc2.getStockQuantity(svc2.findByProductCode("CH-006").orElseThrow())).isZero();
+                assertThat(svc2.getStockQuantity(svc2.findByProductCode("CH-001").orElseThrow())).isEqualTo(15L);
+            }
+        } finally {
+            FileSystemUtils.deleteRecursively(tempDir);
         }
     }
 
