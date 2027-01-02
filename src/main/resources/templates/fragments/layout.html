@@ -40,6 +40,9 @@
                 <a class="nav-link" th:classappend="${activeMenu == 'orders-all'} ? ' active' : ''" th:href="@{/orders/all}">
                     <span>Tất cả đơn hàng</span><span class="nav-badge">Lượt 5</span>
                 </a>
+                <a class="nav-link" th:classappend="${activeMenu == 'accounts'} ? ' active' : ''" th:href="@{/manager/accounts}">
+                    <span>Quản lý tài khoản</span>
+                </a>
             </div>
 
             <div sec:authorize="hasRole('EMPLOYEE')">

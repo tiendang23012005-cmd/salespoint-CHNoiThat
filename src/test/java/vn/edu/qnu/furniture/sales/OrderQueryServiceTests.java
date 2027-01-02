@@ -48,7 +48,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import vn.edu.qnu.furniture.FurnitureApplication;
 import vn.edu.qnu.furniture.accounts.AccountService;
-import vn.edu.qnu.furniture.accounts.RegistrationForm;
+import vn.edu.qnu.furniture.accounts.AccountForm;
 import vn.edu.qnu.furniture.catalog.BusinessStatus;
 import vn.edu.qnu.furniture.catalog.FurnitureProduct;
 import vn.edu.qnu.furniture.catalog.ProductForm;
@@ -112,13 +112,12 @@ class OrderQueryServiceTests {
         manager = accountService.findByUsername("manager").orElseThrow();
         employee1 = accountService.findByUsername("employee").orElseThrow();
         employee2 = accountService.findByUsername("employee2").orElseGet(() -> {
-            RegistrationForm form = new RegistrationForm();
+            AccountForm form = new AccountForm();
             form.setUsername("employee2");
             form.setFullName("Trần Thị Thu");
             form.setEmail("employee2@qnu-furniture.local");
             form.setPassword("Employee@123");
-            form.setConfirmPassword("Employee@123");
-            return accountService.registerEmployee(form);
+            return accountService.createAccount(form);
         });
 
         // Dam bao ton kho du cho CH-001 va TB-001 trong cac bai test tao don

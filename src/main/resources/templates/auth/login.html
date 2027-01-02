@@ -17,6 +17,7 @@
 
         <div th:if="${param.error}" class="alert alert-error">Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.</div>
         <div th:if="${param.logout}" class="alert alert-success">Bạn đã đăng xuất khỏi hệ thống.</div>
+        <div th:if="${param.changed}" class="alert alert-warn">Tài khoản của bạn đã thay đổi. Vui lòng đăng nhập lại.</div>
         <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
 
         <form th:action="@{/login}" method="post">
@@ -31,9 +32,7 @@
             <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
         </form>
 
-        <div class="auth-footer">
-            Chưa có tài khoản nhân viên? <a th:href="@{/register}">Đăng ký tài khoản</a>
-        </div>
+        <div class="auth-footer">Chưa có tài khoản? Vui lòng liên hệ quản lý cửa hàng.</div>
 
         <div class="demo-box">
             <strong>Tài khoản mẫu (demo Lượt 0):</strong><br>
