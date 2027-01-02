@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${pageTitle} + ' | Cửa hàng Nội thất Nhóm 3'">Cửa hàng Nội thất Nhóm 3</title>
+    <title th:text="${pageTitle} + ' | Cửa hàng Nội thất'">Cửa hàng Nội thất</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -14,7 +14,7 @@
     <aside class="sidebar">
         <div class="sidebar-header">
             <h2>Nội thất QNU</h2>
-            <span>Nhóm 3 • Đề tài 22</span>
+            <span>Hệ thống bán hàng</span>
         </div>
 
         <nav class="sidebar-nav">
@@ -26,19 +26,19 @@
             <div sec:authorize="hasRole('MANAGER')">
                 <div class="nav-section">Quản lý cửa hàng</div>
                 <a class="nav-link" th:classappend="${activeMenu == 'products'} ? ' active' : ''" th:href="@{/products}">
-                    <span>Xem sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                    <span>Xem sản phẩm</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'products-manage'} ? ' active' : ''" th:href="@{/products/manage}">
-                    <span>Quản lý sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                    <span>Quản lý sản phẩm</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'inventory'} ? ' active' : ''" th:href="@{/inventory}">
-                    <span>Xem tồn kho</span><span class="nav-badge">Lượt 2</span>
+                    <span>Xem tồn kho</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'inventory-import'} ? ' active' : ''" th:href="@{/inventory/import}">
-                    <span>Nhập thêm hàng</span><span class="nav-badge">Lượt 2</span>
+                    <span>Nhập thêm hàng</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'orders-all'} ? ' active' : ''" th:href="@{/orders/all}">
-                    <span>Tất cả đơn hàng</span><span class="nav-badge">Lượt 5</span>
+                    <span>Tất cả đơn hàng</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'accounts'} ? ' active' : ''" th:href="@{/manager/accounts}">
                     <span>Quản lý tài khoản</span>
@@ -48,19 +48,19 @@
             <div sec:authorize="hasRole('EMPLOYEE')">
                 <div class="nav-section">Bán hàng &amp; Nghiệp vụ</div>
                 <a class="nav-link" th:classappend="${activeMenu == 'products'} ? ' active' : ''" th:href="@{/products}">
-                    <span>Tìm sản phẩm</span><span class="nav-badge">Lượt 1</span>
+                    <span>Tìm sản phẩm</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'inventory'} ? ' active' : ''" th:href="@{/inventory}">
-                    <span>Xem tồn kho</span><span class="nav-badge">Lượt 2</span>
+                    <span>Xem tồn kho</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'cart'} ? ' active' : ''" th:href="@{/cart}">
-                    <span>Giỏ hàng<span th:if="${cartItemCount > 0}" th:text="${' (' + cartItemCount + ')'}"></span></span><span class="nav-badge">Lượt 3</span>
+                    <span>Giỏ hàng<span th:if="${cartItemCount > 0}" th:text="${' (' + cartItemCount + ')'}"></span></span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'checkout'} ? ' active' : ''" th:href="@{/checkout}">
-                    <span>Xác nhận bán hàng</span><span class="nav-badge">Lượt 4</span>
+                    <span>Xác nhận bán hàng</span>
                 </a>
                 <a class="nav-link" th:classappend="${activeMenu == 'orders'} ? ' active' : ''" th:href="@{/orders}">
-                    <span>Đơn hàng của tôi</span><span class="nav-badge">Lượt 5</span>
+                    <span>Đơn hàng của tôi</span>
                 </a>
             </div>
 
