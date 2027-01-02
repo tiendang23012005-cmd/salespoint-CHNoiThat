@@ -1,57 +1,124 @@
 @startuml seq-stock-import
-' Sequence Diagram muc phan tich - Luong nhap them hang (FR-05, FR-06, BR-09, BR-13)
-title Sequence Diagram mức phân tích – Luồng nhập thêm hàng (FR-05, FR-06)
 skinparam shadowing false
+skinparam BackgroundColor #FFFFFF
+skinparam packageStyle folder
+hide circle
+skinparam ArrowColor #000000
+skinparam defaultFontColor #000000
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam stereotypeCBackgroundColor #FFFFFF
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+}
+skinparam sequence {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #000000
+  GroupBorderColor #000000
+  DividerBackgroundColor #FFFFFF
+}
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam boundaryBackgroundColor #FFFFFF
+skinparam boundaryBorderColor #000000
+skinparam controlBackgroundColor #FFFFFF
+skinparam controlBorderColor #000000
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #000000
+skinparam stateStartColor #000000
+skinparam stateEndColor #000000
+skinparam swimlaneBorderColor #000000
 skinparam defaultFontName "Times New Roman"
-skinparam sequenceMessageAlign center
-
-actor "Quản lý cửa hàng\n(MANAGER)" as Manager
-boundary "Giao diện Tồn kho / Nhập hàng\n(/inventory, /inventory/import)" as UI
-control "StockService" as StockSvc
-entity "FurnitureProduct" as Product
-entity "InventoryItem\n(UniqueInventoryItem)" as Inv
-entity "StockReceipt" as Receipt
-
-Manager -> UI : Mở trang Nhập thêm hàng
-activate UI
-UI -> StockSvc : Lấy danh sách sản phẩm và số tồn hiện tại (FR-05)
-activate StockSvc
-StockSvc -> Product : Truy vấn sản phẩm
-StockSvc -> Inv : Truy vấn tồn kho hiện có
-StockSvc --> UI : Danh sách sản phẩm + tồn kho
-deactivate StockSvc
-UI --> Manager : Hiển thị biểu mẫu nhập hàng và lịch sử nhập
-deactivate UI
-
-Manager -> UI : Chọn sản phẩm, nhập số lượng nguyên dương, nhấn "Xác nhận nhập"
-activate UI
-UI -> StockSvc : importStock(productId, quantity, receiver)
-activate StockSvc
-
-note over StockSvc : Spring Security đã kiểm tra quyền MANAGER tại máy chủ (BR-09)
-
-StockSvc -> Product : Kiểm tra sản phẩm tồn tại
-activate Product
-Product --> StockSvc : Kết quả tra cứu
-deactivate Product
-
-alt Sản phẩm không tồn tại hoặc số lượng <= 0 (BR-13)
-    StockSvc --> UI : Báo lỗi tiếng Việt (không cập nhật tồn kho)
-    UI --> Manager : Hiển thị thông báo lỗi
-else Hợp lệ (thực hiện trong 1 @Transactional)
-    StockSvc -> Inv : Cộng số lượng nhập (tạo mới bản ghi nếu chưa có)
-    activate Inv
-    Inv --> StockSvc : Số lượng tồn mới
-    deactivate Inv
-
-    StockSvc -> Receipt : Tạo và lưu StockReceipt (product, quantity, receivedAt, receivedBy)
-    activate Receipt
-    Receipt --> StockSvc : Phiếu nhập đã lưu bền vững (BR-13)
-    deactivate Receipt
-
-    StockSvc --> UI : Trả phiếu nhập và số lượng tồn mới
-    UI --> Manager : Thông báo nhập hàng thành công & cập nhật bảng lịch sử
-end
-deactivate StockSvc
-deactivate UI
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam dpi 200
+hide footbox
+actor "Quản lý" as QL
+boundary "Giao diện\nnhập hàng" as UI
+control "StockService" as S
+entity "FurnitureProduct" as P
+entity "InventoryItem" as I
+entity "StockReceipt" as R
+QL -> UI : Chọn sản phẩm, nhập số lượng
+UI -> S : importStock(mã SP, số lượng, tên đăng nhập)
+S -> S : kiểm tra số lượng > 0 (BR-13)
+S -> P : tìm sản phẩm
+S -> I : tìm bản ghi tồn (chưa có thì tạo, bằng 0)
+S -> I : cộng số lượng và lưu
+S -> R : tạo và lưu phiếu nhập
+S --> UI : phiếu nhập
+UI --> QL : kết quả, lịch sử nhập
 @enduml

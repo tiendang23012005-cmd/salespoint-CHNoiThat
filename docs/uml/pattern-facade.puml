@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam classBackgroundColor white
+skinparam linetype polyline
+hide circle
+hide empty members
+left to right direction
+class CheckoutController
+class SalesService <<Facade>> {
++checkout(cart, seller) : Order
+}
+CheckoutController --> SalesService : checkout()
+SalesService --> ProductService
+SalesService --> UniqueInventory
+SalesService --> OrderManagement
+SalesService --> Cart
+SalesService --> ApplicationEventPublisher
+@enduml

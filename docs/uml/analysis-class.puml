@@ -1,159 +1,161 @@
 @startuml analysis-class
-' Analysis Class Diagram - Nhom 3, De tai 22 (Quan ly cua hang do noi that nho)
-' Cap nhat Luot 0 (24/12/2026): bo sung email cho UserAccount, dong bo BR/GD theo Bao cao Chuong 1-2
+skinparam linetype polyline
 skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
-skinparam classAttributeIconSize 0
-skinparam classFontStyle bold
-skinparam monochrome true
-hide empty methods
+skinparam BackgroundColor #FFFFFF
+skinparam packageStyle folder
 hide circle
-
-package "Tài khoản" {
-  class UserAccount <<Salespoint>> {
-    userAccountIdentifier
-    username
-    firstname
-    lastname
-    email : String
-    enabled : boolean
-  }
-
-  class Role <<Salespoint>> {
-    name : MANAGER | EMPLOYEE
-  }
+skinparam ArrowColor #000000
+skinparam defaultFontColor #000000
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
 }
-
-package "Sản phẩm" {
-  class Product <<Salespoint>> {
-    productIdentifier
-    name : String
-    price : MonetaryAmount
-    categories
-  }
-
-  class FurnitureProduct <<Tự viết>> {
-    furnitureCategory : FurnitureCategory
-    material : String
-    lengthCm : int
-    widthCm : int
-    heightCm : int
-    color : String
-    businessStatus : BusinessStatus
-    assembly : AssemblyType
-  }
-
-  enum FurnitureCategory {
-    CHAIR
-    TABLE
-    SHELF
-    LAMP
-  }
-
-  enum BusinessStatus {
-    ACTIVE
-    DISCONTINUED
-  }
-
-  enum AssemblyType {
-    PRE_ASSEMBLED
-    SELF_ASSEMBLY
-  }
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
 }
-
-package "Tồn kho" {
-  class InventoryItem <<Salespoint>> {
-    product
-    quantity : Quantity
-  }
-
-  class StockReceipt <<Tự viết>> {
-    id : Long
-    quantity : int
-    receivedAt : LocalDateTime
-  }
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
 }
-
-package "Bán hàng" {
-  class Cart <<Salespoint>> {
-    items
-    price : MonetaryAmount
-  }
-
-  class CartItem <<Salespoint>> {
-    productName : String
-    quantity : Quantity
-    price : MonetaryAmount
-  }
-
-  class Order <<Salespoint>> {
-    orderIdentifier
-    dateCreated : LocalDateTime
-    orderStatus : OrderStatus
-    total : MonetaryAmount
-  }
-
-  class OrderLine <<Salespoint>> {
-    productIdentifier
-    productName : String
-    quantity : Quantity
-    price : MonetaryAmount
-  }
-
-  enum OrderStatus <<Salespoint>> {
-    OPEN
-    PAID
-    COMPLETED
-    CANCELLED
-  }
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
 }
-
-Product <|-- FurnitureProduct
-
-FurnitureProduct --> "1" FurnitureCategory
-FurnitureProduct --> "1" BusinessStatus
-FurnitureProduct --> "1" AssemblyType
-
-UserAccount "1" --> "1..*" Role : có vai trò
-
-InventoryItem "0..1" --> "1" FurnitureProduct : theo dõi tồn kho của
-
-StockReceipt "0..*" --> "1" FurnitureProduct : ghi nhận hàng nhập
-StockReceipt "0..*" --> "1" UserAccount : nhập bởi
-
-Cart "1" *-- "0..*" CartItem : gồm
-CartItem "0..*" --> "1" FurnitureProduct : chọn
-Cart ..> Order : được chuyển thành
-
-Order "1" *-- "1..*" OrderLine : gồm
-Order "0..*" --> "1" UserAccount : lập bởi
-Order --> "1" OrderStatus
-OrderLine "0..*" ..> "1" FurnitureProduct : tham chiếu\n(giữ tên, đơn giá lúc bán)
-
-note bottom of FurnitureProduct
-  BR-11: kích thước (dài, rộng, cao) và giá bán > 0;
-  chất liệu, màu sắc, hình thức lắp ráp không rỗng.
-  BR-12: mã sản phẩm duy nhất (GĐ-06).
-  GĐ-08: assembly chỉ để hiển thị tư vấn.
-  GĐ-09: ngừng kinh doanh là xóa mềm (DISCONTINUED).
-end note
-
-note bottom of InventoryItem
-  Trong mã nguồn dùng tên lớp Salespoint:
-  UniqueInventoryItem.
-  BR-13: StockReceipt lưu sản phẩm, số lượng > 0,
-  thời điểm nhập và người nhập.
-end note
-
-note bottom of OrderLine
-  BR-08: dòng hàng sao chép tên và đơn giá
-  tại thời điểm bán. Thành tiền = đơn giá × số lượng.
-  Tổng tiền của Order tính từ các OrderLine (BR-04).
-end note
-
-note bottom of Cart
-  Cart lưu theo phiên làm việc của nhân viên,
-  chưa phải đơn hàng. Chỉ nhân viên bán hàng
-  mới lập đơn (BR-09, GĐ-12).
-end note
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam stereotypeCBackgroundColor #FFFFFF
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+}
+skinparam sequence {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #000000
+  GroupBorderColor #000000
+  DividerBackgroundColor #FFFFFF
+}
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam boundaryBackgroundColor #FFFFFF
+skinparam boundaryBorderColor #000000
+skinparam controlBackgroundColor #FFFFFF
+skinparam controlBorderColor #000000
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #000000
+skinparam stateStartColor #000000
+skinparam stateEndColor #000000
+skinparam swimlaneBorderColor #000000
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam dpi 200
+hide empty members
+class UserAccount {
+  username
+  fullName
+  email
+  enabled
+}
+class Role {
+  name : MANAGER | EMPLOYEE
+}
+class FurnitureProduct {
+  productCode
+  name
+  price
+  furnitureCategory
+  material
+  length, width, height
+  businessStatus
+  assembly
+}
+class InventoryItem {
+  quantity
+}
+class StockReceipt {
+  quantity
+  receivedAt
+}
+class Cart
+class CartItem {
+  quantity
+  price
+}
+class Order {
+  dateCreated
+  orderStatus
+  total
+}
+class OrderLine {
+  productName
+  quantity
+  price
+}
+UserAccount "0..*" -right- "1" Role : có vai trò
+InventoryItem "1" -right- "1" FurnitureProduct : tồn kho của
+StockReceipt "0..*" -up- "1" FurnitureProduct : nhập cho
+StockReceipt "0..*" -up- "1" UserAccount : người nhập
+Cart "1" *-down- "0..*" CartItem
+CartItem "0..*" -up- "1" FurnitureProduct : chọn
+Order "1" *-down- "1..*" OrderLine
+Order "0..*" -up- "1" UserAccount : người lập
+OrderLine "0..*" .up.> "1" FurnitureProduct : tham chiếu
+Cart .right.> Order : chuyển thành
 @enduml

@@ -1,0 +1,20 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam classBackgroundColor white
+skinparam linetype polyline
+hide circle
+hide empty members
+class ProductService <<Context>> {
+-DIMENSION_FILTERS : List
++searchProducts(...)
+}
+interface ProductFilterStrategy {
++matches(product, min, max) : boolean
+}
+ProductService -right-> ProductFilterStrategy : sử dụng
+ProductFilterStrategy <|.. LengthFilterStrategy
+ProductFilterStrategy <|.. WidthFilterStrategy
+ProductFilterStrategy <|.. HeightFilterStrategy
+@enduml

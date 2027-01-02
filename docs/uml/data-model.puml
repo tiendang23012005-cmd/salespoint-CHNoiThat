@@ -1,0 +1,171 @@
+@startuml data-model
+skinparam linetype polyline
+skinparam shadowing false
+skinparam BackgroundColor #FFFFFF
+skinparam packageStyle folder
+hide circle
+skinparam ArrowColor #000000
+skinparam defaultFontColor #000000
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam stereotypeCBackgroundColor #FFFFFF
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+}
+skinparam sequence {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #000000
+  GroupBorderColor #000000
+  DividerBackgroundColor #FFFFFF
+}
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam boundaryBackgroundColor #FFFFFF
+skinparam boundaryBorderColor #000000
+skinparam controlBackgroundColor #FFFFFF
+skinparam controlBorderColor #000000
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #000000
+skinparam stateStartColor #000000
+skinparam stateEndColor #000000
+skinparam swimlaneBorderColor #000000
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam dpi 200
+left to right direction
+entity "UserAccount <<Salespoint>>" as U {
+  *id <<PK>>
+  --
+  username
+  password (đã mã hóa)
+  firstname, lastname
+  email
+  enabled
+  roles
+}
+entity "Product <<Salespoint>>\nFurnitureProduct (nhóm)" as P {
+  *id <<PK>>
+  --
+  name, price
+  product_code <<unique>>
+  furniture_category
+  material
+  length_cm, width_cm, height_cm
+  business_status
+  assembly
+}
+entity "UniqueInventoryItem <<Salespoint>>" as I {
+  *id <<PK>>
+  --
+  product <<FK>>
+  quantity
+}
+entity "stock_receipts (nhóm)" as R {
+  *id <<PK>>
+  --
+  product_id <<FK>>
+  received_by <<FK>>
+  quantity
+  received_at
+}
+entity "Order <<Salespoint>>" as O {
+  *id <<PK>>
+  --
+  user_account_id
+  date_created
+  order_status
+  payment_method
+}
+entity "OrderLine <<Salespoint>>" as L {
+  *id <<PK>>
+  --
+  product_id, product_name
+  quantity, price
+}
+entity "ChargeLine <<Salespoint>>" as CL {
+  *id <<PK>>
+  --
+  price, description
+}
+P ||--|| I
+P ||--o{ R
+U ||--o{ R
+U ||--o{ O
+O ||--|{ L
+O ||--o{ CL
+P ||..o{ L
+@enduml

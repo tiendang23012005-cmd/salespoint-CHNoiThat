@@ -1,72 +1,144 @@
 @startuml usecase
-' Use Case Diagram tong quat - Nhom 3, De tai 22 (Quan ly cua hang do noi that nho)
-' Cap nhat Luot 0 (24/12/2026): bo sung UC-11 (Dang ky tai khoan EMPLOYEE - FR moi) va UC-12 (Ho so ca nhan)
-' Quy uoc: Dang nhap (UC-01) la dieu kien truoc cua cac use case nghiep vu, khong ve <<include>> de so do gon.
-left to right direction
+skinparam linetype polyline
 skinparam shadowing false
-skinparam defaultFontName "Times New Roman"
+skinparam BackgroundColor #FFFFFF
+skinparam packageStyle folder
+hide circle
+skinparam ArrowColor #000000
+skinparam defaultFontColor #000000
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
 skinparam usecase {
   BackgroundColor #FFFFFF
-  BorderColor #1F4E79
+  BorderColor #000000
+  FontColor #000000
 }
-
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam stereotypeCBackgroundColor #FFFFFF
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+}
+skinparam sequence {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #000000
+  GroupBorderColor #000000
+  DividerBackgroundColor #FFFFFF
+}
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam boundaryBackgroundColor #FFFFFF
+skinparam boundaryBorderColor #000000
+skinparam controlBackgroundColor #FFFFFF
+skinparam controlBorderColor #000000
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #000000
+skinparam stateStartColor #000000
+skinparam stateEndColor #000000
+skinparam swimlaneBorderColor #000000
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam dpi 200
+left to right direction
 actor "Quản lý cửa hàng" as QL
 actor "Nhân viên bán hàng" as NV
-
 rectangle "Hệ thống quản lý cửa hàng đồ nội thất" {
-  usecase "UC-01\nĐăng nhập, đăng xuất\n(FR-01, FR-02)" as UC01
-  usecase "UC-02\nQuản lý sản phẩm\n(FR-04)" as UC02
-  usecase "UC-03\nNhập hàng\n(FR-06)" as UC03
-  usecase "UC-04\nBán hàng\n(FR-09..FR-11)" as UC04
-  usecase "UC-05\nTra cứu đơn hàng\n(FR-12)" as UC05
-  usecase "UC-06\nXem và tìm kiếm sản phẩm\n(FR-03)" as UC06
-  usecase "UC-07\nXem tồn kho\n(FR-05)" as UC07
-  usecase "UC-08\nLập và cập nhật giỏ hàng\n(FR-07, FR-08)" as UC08
-  usecase "UC-09\nLọc sản phẩm theo kích thước\n(EX-04)" as UC09
-  usecase "UC-10\nLọc đơn hàng theo thời gian\n(EX-01)" as UC10
-  usecase "UC-11\nĐăng ký tài khoản\n(FR mới)" as UC11
-  usecase "UC-12\nXem thông tin cá nhân\n(/account/profile)" as UC12
+  usecase "UC-01 Đăng nhập, đăng xuất" as U1
+  usecase "UC-02 Quản lý sản phẩm" as U2
+  usecase "UC-03 Nhập hàng" as U3
+  usecase "UC-04 Bán hàng" as U4
+  usecase "UC-05 Tra cứu đơn hàng" as U5
+  usecase "UC-06 Xem, tìm kiếm sản phẩm" as U6
+  usecase "UC-07 Xem tồn kho" as U7
+  usecase "UC-08 Lập, cập nhật giỏ hàng" as U8
+  usecase "UC-09 Lọc theo kích thước" as U9
+  usecase "UC-10 Lọc đơn theo thời gian" as U10
+  usecase "UC-11 Quản lý tài khoản" as U11
+  usecase "UC-12 Xem thông tin cá nhân" as U12
 }
-
-QL --> UC01
-QL --> UC02
-QL --> UC03
-QL --> UC05
-QL --> UC06
-QL --> UC07
-QL --> UC12
-
-NV --> UC01
-NV --> UC04
-NV --> UC05
-NV --> UC06
-NV --> UC07
-NV --> UC11
-NV --> UC12
-
-UC04 ..> UC08 : <<include>>
-UC04 ..> UC06 : <<include>>
-UC09 ..> UC06 : <<extend>>
-UC10 ..> UC05 : <<extend>>
-
-note right of UC11
-  GĐ-11 cập nhật: tài khoản MANAGER tạo sẵn
-  trong dữ liệu mẫu. Nhân viên mới tự đăng ký
-  tại /register luôn được gán vai trò EMPLOYEE
-  ở phía máy chủ (BR-09).
-end note
-
-note right of UC05
-  Quản lý xem tất cả đơn.
-  Nhân viên chỉ xem đơn do mình lập
-  (BR-09, GĐ-12).
-end note
-
-note right of UC04
-  Gồm: xác nhận thanh toán mô phỏng (GĐ-03),
-  kiểm tra tồn kho, lưu đơn và dòng hàng,
-  cập nhật tồn kho trong cùng giao dịch
-  (BR-03..BR-08, BR-10).
-  Khách hàng không trực tiếp dùng hệ thống (GĐ-10).
-end note
+QL --> U1
+QL --> U2
+QL --> U3
+QL --> U5
+QL --> U6
+QL --> U7
+QL --> U11
+QL --> U12
+U1 <-- NV
+U4 <-- NV
+U5 <-- NV
+U6 <-- NV
+U7 <-- NV
+U8 <-- NV
+U12 <-- NV
+U4 ..> U8 : <<include>>
+U9 ..> U6 : <<extend>>
+U10 ..> U5 : <<extend>>
 @enduml

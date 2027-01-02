@@ -1,0 +1,138 @@
+@startuml design-class-2
+skinparam linetype polyline
+skinparam shadowing false
+skinparam BackgroundColor #FFFFFF
+skinparam packageStyle folder
+hide circle
+skinparam ArrowColor #000000
+skinparam defaultFontColor #000000
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam database {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+}
+skinparam classHeaderBackgroundColor #FFFFFF
+skinparam stereotypeCBackgroundColor #FFFFFF
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #000000
+  StartColor #000000
+  EndColor #000000
+  BarColor #000000
+}
+skinparam sequence {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  FontColor #000000
+  LifeLineBorderColor #000000
+  LifeLineBackgroundColor #FFFFFF
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderFontColor #000000
+  GroupBorderColor #000000
+  DividerBackgroundColor #FFFFFF
+}
+skinparam participantBackgroundColor #FFFFFF
+skinparam participantBorderColor #000000
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #000000
+skinparam boundaryBackgroundColor #FFFFFF
+skinparam boundaryBorderColor #000000
+skinparam controlBackgroundColor #FFFFFF
+skinparam controlBorderColor #000000
+skinparam entityBackgroundColor #FFFFFF
+skinparam entityBorderColor #000000
+skinparam stateStartColor #000000
+skinparam stateEndColor #000000
+skinparam swimlaneBorderColor #000000
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+skinparam dpi 200
+hide empty members
+left to right direction
+class CartService {
+  +addItem(cart, product, quantity)
+  +updateQuantity(cart, itemId, quantity)
+  +removeItem(cart, itemId)
+  +calculateTotal(cart)
+}
+class SalesService {
+  +checkout(cart, seller) : Order
+}
+class OrderCompletedEvent <<record>> {
+  order : Order
+}
+class OrderCompletedListener {
+  +handleOrderCompleted(event)
+}
+class OrderQueryService {
+  +findOrders(viewer, from, to)
+  +findOrderDetail(orderId, viewer)
+}
+class ProductService
+class AccountService
+CartService --> ProductService
+SalesService --> ProductService
+SalesService ..> OrderCompletedEvent
+OrderCompletedListener ..> OrderCompletedEvent
+OrderQueryService --> AccountService
+OrderQueryService --> ProductService
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam BackgroundColor white
+skinparam classBackgroundColor white
+skinparam linetype polyline
+hide circle
+hide empty members
+class SalesService <<Publisher>>
+interface ApplicationEventPublisher
+class OrderCompletedListener <<Observer>> {
++handleOrderCompleted(event)
+}
+class OrderCompletedEvent <<record>> {
+order : Order
+}
+SalesService -right-> ApplicationEventPublisher : phát sự kiện
+ApplicationEventPublisher -right-> OrderCompletedListener : thông báo
+SalesService ..> OrderCompletedEvent : tạo
+OrderCompletedListener ..> OrderCompletedEvent : nhận
+@enduml
