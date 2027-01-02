@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Quản lý tài khoản', 'accounts', ~{::main})}">
+<body>
+<main>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="panel">
+        <div class="toolbar">
+            <h3>Danh sách tài khoản</h3>
+            <a class="btn btn-primary" th:href="@{/manager/accounts/new}">+ Thêm tài khoản</a>
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr><th>Tên đăng nhập</th><th>Họ và tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="a : ${accounts}" th:classappend="${a.enabled()} ? '' : 'row-muted'">
+                    <td th:text="${a.username()}"></td>
+                    <td th:text="${a.displayName()}"></td>
+                    <td th:text="${a.email()}"></td>
+                    <td th:text="${a.roleLabel()}"></td>
+                    <td th:text="${a.enabled()} ? 'Đang hoạt động' : 'Đã xóa'"></td>
+                    <td>
+                        <div class="action-group">
+                            <a class="btn btn-outline btn-sm" th:href="@{/manager/accounts/{id}/edit(id=${a.id()})}">Sửa</a>
+                            <form th:if="${a.enabled()}" method="post"
+                                  th:action="@{/manager/accounts/{id}/delete(id=${a.id()})}"
+                                  onsubmit="return confirm('Xóa tài khoản này?');">
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                            <form th:unless="${a.enabled()}" method="post"
+                                  th:action="@{/manager/accounts/{id}/restore(id=${a.id()})}">
+                                <button type="submit" class="btn btn-success btn-sm">Khôi phục</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

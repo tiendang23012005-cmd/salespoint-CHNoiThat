@@ -12,7 +12,7 @@
             <div>
                 <h3 style="margin-bottom: 4px;">Quản lý thông tin sản phẩm</h3>
                 <p style="font-size: 13.5px; color: var(--muted);">
-                    Thêm mới, cập nhật hoặc ngừng kinh doanh sản phẩm (xóa mềm, không xóa khỏi CSDL).
+                    Thêm mới, cập nhật hoặc ngừng kinh doanh sản phẩm.
                     Hiện có <strong th:text="${#lists.size(products)}">0</strong> sản phẩm.
                 </p>
             </div>
@@ -91,7 +91,7 @@
                             <form th:if="${product.active}"
                                   th:action="@{/products/manage/{id}/discontinue(id=${product.id})}"
                                   method="post"
-                                  onsubmit="return confirm('Chuyển sản phẩm này sang trạng thái Ngừng kinh doanh (xóa mềm)?');"
+                                  onsubmit="return confirm('Chuyển sản phẩm này sang trạng thái Ngừng kinh doanh?');"
                                   style="display: inline;">
                                 <button type="submit" class="btn btn-danger btn-sm">Ngừng bán</button>
                             </form>

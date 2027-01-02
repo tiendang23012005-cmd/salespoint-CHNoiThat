@@ -33,7 +33,7 @@ public class SecurityConfig {
                         .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin)
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/login", "/register", "/css/**", "/js/**", "/images/**",
+                        .requestMatchers("/", "/login", "/css/**", "/js/**", "/images/**",
                                 "/access-denied", "/error").permitAll()
 
                         // URL chi danh cho QUAN LY (BR-09)

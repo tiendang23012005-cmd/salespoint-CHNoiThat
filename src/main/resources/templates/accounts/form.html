@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: page('Thông tin tài khoản', 'accounts', ~{::main})}">
+<body>
+<main>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+
+    <div class="panel">
+        <h3 th:text="${accountId == null} ? 'Thêm tài khoản' : 'Sửa tài khoản'">Tài khoản</h3>
+        <form method="post" th:object="${accountForm}"
+              th:action="${accountId == null} ? @{/manager/accounts/new} : @{/manager/accounts/{id}/edit(id=${accountId})}">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" type="text" th:field="*{username}" class="form-control" th:readonly="${accountId != null}" required>
+                <div class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+            <div class="form-group">
+                <label for="fullName">Họ và tên</label>
+                <input id="fullName" type="text" th:field="*{fullName}" class="form-control" required>
+                <div class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" th:field="*{email}" class="form-control" required>
+                <div class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input id="password" type="password" th:field="*{password}" class="form-control" th:placeholder="${accountId == null} ? 'Tối thiểu 6 ký tự' : 'Để trống nếu giữ nguyên'" th:required="${accountId == null}">
+                <div class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+            <div class="form-group">
+                <label for="role">Vai trò</label>
+                <select id="role" th:field="*{role}" class="form-control">
+                    <option value="EMPLOYEE">Nhân viên bán hàng</option>
+                    <option value="MANAGER">Quản lý cửa hàng</option>
+                </select>
+                <div class="field-error" th:if="${#fields.hasErrors('role')}" th:errors="*{role}"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a class="btn btn-outline" th:href="@{/manager/accounts}">Hủy</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>
